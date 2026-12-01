@@ -9,7 +9,7 @@ region = Rect2(796, 682, 356, 305)
 
 [resource]
 script = ExtResource("1_s")
-display_name = "Besouro-vermelho"
+display_name = "Soldadinho da Amazônia"
 description = "Ajuda a decompor folhas e madeira."
 portrait = SubResource("at")
 color = Color(0.29, 0.659, 1, 1)

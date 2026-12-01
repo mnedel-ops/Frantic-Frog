@@ -11,12 +11,11 @@ theme_type_variation = &"SlotButton"
 script = ExtResource("2_5914")
 
 [node name="Portrait" type="TextureRect" parent="." unique_id=229871445]
-visible = false
 layout_mode = 0
-offset_left = 17.0
-offset_top = 23.0
-offset_right = 143.0
-offset_bottom = 117.0
+offset_left = 50.0
+offset_top = 39.0
+offset_right = 162.0
+offset_bottom = 129.0
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5

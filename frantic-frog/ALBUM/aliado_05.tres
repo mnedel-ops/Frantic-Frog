@@ -9,7 +9,7 @@ region = Rect2(31, 366, 353, 284)
 
 [resource]
 script = ExtResource("1_s")
-display_name = "Vespa"
+display_name = "Vespa-caçadora-de-tarântulas"
 description = "Voa rápido e protege o ninho."
 portrait = SubResource("at")
 color = Color(1, 0.788, 0.2, 1)

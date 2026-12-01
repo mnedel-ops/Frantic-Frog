@@ -25,6 +25,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_7629")
 script = ExtResource("2_7420")
+metadata/_edit_vertical_guides_ = [281.0, 176.0]
+metadata/_edit_horizontal_guides_ = [271.0, 296.0]
 
 [node name="Dim" type="ColorRect" parent="." unique_id=2109592376]
 layout_mode = 1
@@ -35,22 +37,56 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.25)
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=775353696]
+layout_mode = 0
+offset_left = 173.0
+offset_top = 14.0
+offset_right = 878.0
+offset_bottom = 97.0
+color = Color(0, 0, 0, 0.5568628)
+
 [node name="Title" type="Label" parent="." unique_id=2012991573]
 layout_mode = 0
-offset_top = 60.0
-offset_right = 1020.0
-offset_bottom = 170.0
+offset_left = 301.0
+offset_top = -16.0
+offset_right = 786.0
+offset_bottom = 141.0
 theme_type_variation = &"LabelTitle"
+theme_override_font_sizes/font_size = 66
 text = "Vitória!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title2" type="Label" parent="." unique_id=1098552826]
+layout_mode = 0
+offset_left = 286.0
+offset_top = 209.0
+offset_right = 589.0
+offset_bottom = 230.0
+theme_type_variation = &"LabelTitle"
+theme_override_font_sizes/font_size = 23
+text = "Chefe derrotado!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title3" type="Label" parent="." unique_id=555029237]
+layout_mode = 0
+offset_left = 259.0
+offset_top = 351.0
+offset_right = 562.0
+offset_bottom = 372.0
+theme_type_variation = &"LabelTitle"
+theme_override_font_sizes/font_size = 23
+text = "Aliado salvo!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Again" parent="." unique_id=583683244 instance=ExtResource("3_3969")]
 layout_mode = 0
-offset_left = 270.0
-offset_top = 390.0
-offset_right = 500.0
-offset_bottom = 480.0
+offset_left = -3.0
+offset_top = 2.0
+offset_right = 227.0
+offset_bottom = 104.0
 label_text = "Continuar"
 icon_ratio = 0.0
 font_size = 26
@@ -59,10 +95,10 @@ target = 6
 
 [node name="Menu" parent="." unique_id=1539755857 instance=ExtResource("3_3969")]
 layout_mode = 0
-offset_left = 520.0
-offset_top = 390.0
-offset_right = 750.0
-offset_bottom = 480.0
+offset_left = 848.0
+offset_top = 2.0
+offset_right = 1021.0
+offset_bottom = 104.0
 label_text = "Menu"
 icon_texture = ExtResource("4_2802")
 font_size = 26
@@ -70,26 +106,29 @@ action = 1
 
 [node name="SApo" type="TextureRect" parent="." unique_id=1525377918]
 layout_mode = 0
-offset_left = 660.0
-offset_top = 118.0
-offset_right = 877.0
-offset_bottom = 398.0
+offset_left = 628.0
+offset_top = 130.0
+offset_right = 1031.8379
+offset_bottom = 651.08124
+scale = Vector2(0.675336, 0.68)
 texture = ExtResource("5_dnyi4")
 
 [node name="aliado" type="TextureRect" parent="." unique_id=758648749]
 layout_mode = 0
-offset_left = 69.8889
-offset_top = 170.0
-offset_right = 281.3333
-offset_bottom = 343.0
+offset_left = 100.0
+offset_top = 296.0
+offset_right = 311.4444
+offset_bottom = 469.0
+scale = Vector2(0.67533606, 0.68)
 texture = SubResource("AtlasTexture_7okcs")
 expand_mode = 1
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1278702363]
 layout_mode = 0
-offset_left = 301.0
-offset_top = 169.0
-offset_right = 604.0
-offset_bottom = 349.0
+offset_left = 80.99998
+offset_top = 152.99998
+offset_right = 383.99997
+offset_bottom = 333.0
+scale = Vector2(0.675336, 0.68)
 texture = SubResource("AtlasTexture_8hk3b")
 expand_mode = 1

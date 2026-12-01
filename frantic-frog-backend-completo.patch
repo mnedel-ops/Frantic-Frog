@@ -1,4 +1,4 @@
-From bebc39bf12be3d3430be1352ed3bc3f61581428a Mon Sep 17 00:00:00 2001
+From d83e9c5233fe04a3fdeae2bf3d21ad4d67f259bd Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 1 Dec 2026 11:24:25 +0000
 Subject: [PATCH] Backend de UI: StateManager, UIButton, carrossel por arrasto,
@@ -53,11 +53,11 @@ Subject: [PATCH] Backend de UI: StateManager, UIButton, carrossel por arrasto,
  frantic-frog/SCRIPTS/page_dots.gd.uid         |   1 +
  frantic-frog/SCRIPTS/save_manager.gd          |  34 +++
  frantic-frog/SCRIPTS/save_manager.gd.uid      |   1 +
- frantic-frog/SCRIPTS/screen.gd                |  57 +++++
+ frantic-frog/SCRIPTS/screen.gd                |  66 +++++
  frantic-frog/SCRIPTS/screen.gd.uid            |   1 +
  .../SCRIPTS/screens/album_aliados_screen.gd   |   7 +
  .../screens/album_aliados_screen.gd.uid       |   1 +
- frantic-frog/SCRIPTS/screens/album_card.gd    |  26 ++
+ frantic-frog/SCRIPTS/screens/album_card.gd    |  42 ++++
  .../SCRIPTS/screens/album_card.gd.uid         |   1 +
  .../SCRIPTS/screens/album_inimigos_screen.gd  |   7 +
  .../screens/album_inimigos_screen.gd.uid      |   1 +
@@ -98,7 +98,7 @@ Subject: [PATCH] Backend de UI: StateManager, UIButton, carrossel por arrasto,
  frantic-frog/album_aliados.tscn               | 103 +++++++-
  frantic-frog/album_card.tscn                  |  64 +++++
  frantic-frog/album_inimigos.tscn              | 103 +++++++-
- frantic-frog/derrota.tscn                     |  55 ++++-
+ frantic-frog/derrota.tscn                     |  56 ++++-
  frantic-frog/hud.tscn                         | 187 ++++++++++++++-
  frantic-frog/load.tscn                        |  90 +++----
  frantic-frog/main.gd                          | 206 +++++++++++-----
@@ -109,12 +109,12 @@ Subject: [PATCH] Backend de UI: StateManager, UIButton, carrossel por arrasto,
  frantic-frog/save_slot.tscn                   |  46 ++++
  frantic-frog/settings.tscn                    | 225 ++++++++++--------
  frantic-frog/start_loading.tscn               |  69 +++---
- frantic-frog/tests/test_flow.gd               | 116 +++++++++
+ frantic-frog/tests/test_flow.gd               | 131 ++++++++++
  frantic-frog/tests/test_flow.gd.uid           |   1 +
  frantic-frog/ui_button.tscn                   |  39 +++
  frantic-frog/ui_theme.tres                    | 156 ++++++++++++
- frantic-frog/vitoria.tscn                     |  63 ++++-
- 101 files changed, 3121 insertions(+), 504 deletions(-)
+ frantic-frog/vitoria.tscn                     |  64 ++++-
+ 101 files changed, 3163 insertions(+), 504 deletions(-)
  create mode 100644 frantic-frog/ALBUM/aliado_01.tres
  create mode 100644 frantic-frog/ALBUM/aliado_02.tres
  create mode 100644 frantic-frog/ALBUM/aliado_03.tres
@@ -77326,10 +77326,10 @@ index 0000000..805c74b
 +uid://bogd854etj3if
 diff --git a/frantic-frog/SCRIPTS/screen.gd b/frantic-frog/SCRIPTS/screen.gd
 new file mode 100644
-index 0000000..a4a32a4
+index 0000000..9c9cbc1
 --- /dev/null
 +++ b/frantic-frog/SCRIPTS/screen.gd
-@@ -0,0 +1,57 @@
+@@ -0,0 +1,66 @@
 +class_name Screen
 +extends Control
 +## Base de toda tela. Telas NAO se conhecem: pedem navegacao por sinal e o
@@ -77372,7 +77372,16 @@ index 0000000..a4a32a4
 +		UIButton.Action.BACK:
 +			go_back.emit()
 +		UIButton.Action.CUSTOM:
-+			_on_action(btn.action_id)
++			if btn.action_id == &"restart":
++				restart_run()
++			else:
++				_on_action(btn.action_id)
++
++
++## Reiniciar: zera a partida e vai direto para o HUD (sem LOADING).
++func restart_run() -> void:
++	session.new_run()
++	go_to.emit(UI.State.HUD, {})
 +
 +
 +# --- hooks ---
@@ -77416,10 +77425,10 @@ index 0000000..1752e8a
 +uid://cmmudcte3341p
 diff --git a/frantic-frog/SCRIPTS/screens/album_card.gd b/frantic-frog/SCRIPTS/screens/album_card.gd
 new file mode 100644
-index 0000000..f09387b
+index 0000000..c2976f6
 --- /dev/null
 +++ b/frantic-frog/SCRIPTS/screens/album_card.gd
-@@ -0,0 +1,26 @@
+@@ -0,0 +1,42 @@
 +class_name AlbumCard
 +extends Control
 +## Card do album. Visual: Theme (CardFrame, CardName, CardText). Cor: AlbumEntry.color.
@@ -77437,6 +77446,7 @@ index 0000000..f09387b
 +	_name.text = "???" if entry.locked else entry.display_name
 +	_fit_name()
 +	_text.text = "Em breve" if entry.locked else entry.description
++	_fit_text()
 +
 +
 +## Encolhe o titulo ate caber na faixa (nomes longos).
@@ -77446,6 +77456,21 @@ index 0000000..f09387b
 +	while sz > 10 and font.get_string_size(_name.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, sz).x > _name.size.x - 16.0:
 +		sz -= 1
 +	_name.add_theme_font_size_override(&"font_size", sz)
++
++
++## Encolhe o texto do corpo ate caber na caixa. Usa o proprio Label para
++## medir (quebra de linha real, com a fonte e o espacamento do Theme).
++func _fit_text() -> void:
++	_text.remove_theme_font_size_override(&"font_size")
++	var font := _text.get_theme_font(&"font")
++	var sz := _text.get_theme_font_size(&"font_size")
++	var line_h := 0.0
++	while sz > 8:
++		_text.add_theme_font_size_override(&"font_size", sz)
++		line_h = font.get_height(sz) + _text.get_theme_constant(&"line_spacing")
++		if _text.get_line_count() * line_h <= _text.size.y:
++			return
++		sz -= 1
 diff --git a/frantic-frog/SCRIPTS/screens/album_card.gd.uid b/frantic-frog/SCRIPTS/screens/album_card.gd.uid
 new file mode 100644
 index 0000000..164c3f8
@@ -77544,7 +77569,7 @@ index 0000000..2f53546
 +uid://1ekq0qujvp85
 diff --git a/frantic-frog/SCRIPTS/screens/hud_screen.gd b/frantic-frog/SCRIPTS/screens/hud_screen.gd
 new file mode 100644
-index 0000000..33dcf3b
+index 0000000..22c04bd
 --- /dev/null
 +++ b/frantic-frog/SCRIPTS/screens/hud_screen.gd
 @@ -0,0 +1,56 @@
@@ -77580,6 +77605,8 @@ index 0000000..33dcf3b
 +
 +func _on_session_changed() -> void:
 +	_refresh()
++	if not session.is_won() and not session.is_lost():
++		_ended = false  # partida reiniciada
 +	if not visible or _ended:
 +		return
 +	if session.is_won():
@@ -77602,8 +77629,6 @@ index 0000000..33dcf3b
 +	match id:
 +		&"jump": jump_pressed.emit()
 +		&"tongue": tongue_pressed.emit()
-+		&"debug_insect": session.collect_insect()
-+		&"debug_life": session.lose_life()
 diff --git a/frantic-frog/SCRIPTS/screens/hud_screen.gd.uid b/frantic-frog/SCRIPTS/screens/hud_screen.gd.uid
 new file mode 100644
 index 0000000..472425b
@@ -78255,7 +78280,7 @@ index 0000000..0fb6b78
 +uid://cvbs8kmng2nxt
 diff --git a/frantic-frog/SCRIPTS/ui.gd b/frantic-frog/SCRIPTS/ui.gd
 new file mode 100644
-index 0000000..5beed10
+index 0000000..966ed15
 --- /dev/null
 +++ b/frantic-frog/SCRIPTS/ui.gd
 @@ -0,0 +1,57 @@
@@ -78288,8 +78313,8 @@ index 0000000..5beed10
 +	State.LOADING: [State.HUD],
 +	State.HUD: [State.PAUSE, State.VITORIA, State.DERROTA],
 +	State.PAUSE: [State.HUD, State.SETTINGS, State.LOADING, State.MENU],
-+	State.VITORIA: [State.LOADING, State.MENU],
-+	State.DERROTA: [State.LOADING, State.MENU],
++	State.VITORIA: [State.HUD, State.MENU],
++	State.DERROTA: [State.HUD, State.MENU],
 +}
 +
 +## Estados desenhados por cima de outro: o "base" continua visivel por baixo.
@@ -78768,17 +78793,18 @@ index 9e99dcb..8e1400a 100644
 +script = ExtResource("22_8470")
 +mouse_filter = 2
 diff --git a/frantic-frog/derrota.tscn b/frantic-frog/derrota.tscn
-index 15773b6..4a0b8a5 100644
+index 15773b6..12fa535 100644
 --- a/frantic-frog/derrota.tscn
 +++ b/frantic-frog/derrota.tscn
-@@ -1,18 +1,61 @@
+@@ -1,18 +1,62 @@
  [gd_scene format=3 uid="uid://coh4esnqbv8ic"]
  
 -[ext_resource type="Texture2D" uid="uid://dedw1yqact756" path="res://ENTITIES/derrota.png" id="1_kkwv5"]
-+[ext_resource type="Theme" path="res://ui_theme.tres" id="1_7629"]
-+[ext_resource type="Script" path="res://SCRIPTS/screens/derrota_screen.gd" id="2_8601"]
-+[ext_resource type="PackedScene" path="res://ui_button.tscn" id="3_3969"]
-+[ext_resource type="Texture2D" path="res://ENTITIES/ICON/House.png" id="4_2802"]
++[ext_resource type="Theme" path="res://ui_theme.tres" id="1_4233"]
++[ext_resource type="Script" path="res://SCRIPTS/screens/derrota_screen.gd" id="2_1707"]
++[ext_resource type="Texture2D" path="res://ENTITIES/ICON/Reciclar.png" id="3_2411"]
++[ext_resource type="PackedScene" path="res://ui_button.tscn" id="4_1451"]
++[ext_resource type="Texture2D" path="res://ENTITIES/ICON/House.png" id="5_9710"]
  
 -[node name="Control" type="Control" unique_id=82563222]
 +[node name="Derrota" type="Control"]
@@ -78788,8 +78814,8 @@ index 15773b6..4a0b8a5 100644
  anchor_bottom = 1.0
  grow_horizontal = 2
  grow_vertical = 2
-+theme = ExtResource("1_7629")
-+script = ExtResource("2_8601")
++theme = ExtResource("1_4233")
++script = ExtResource("2_1707")
  
 -[node name="Derrota" type="TextureRect" parent="." unique_id=623114524]
 +[node name="Dim" type="ColorRect" parent="."]
@@ -78816,44 +78842,44 @@ index 15773b6..4a0b8a5 100644
 +vertical_alignment = 1
 +mouse_filter = 2
 +
-+[node name="Again" parent="." instance=ExtResource("3_3969")]
++[node name="Again" parent="." instance=ExtResource("4_1451")]
 +layout_mode = 0
 +offset_left = 270.0
 +offset_top = 390.0
 +offset_right = 500.0
 +offset_bottom = 480.0
-+icon_ratio = 0.0
-+label_text = "Tentar de novo"
-+action = 1
-+target = 6
++label_text = "Reiniciar"
++icon_texture = ExtResource("3_2411")
++action = 3
++action_id = &"restart"
 +font_size = 26
 +
-+[node name="Menu" parent="." instance=ExtResource("3_3969")]
++[node name="Menu" parent="." instance=ExtResource("4_1451")]
 +layout_mode = 0
 +offset_left = 520.0
 +offset_top = 390.0
 +offset_right = 750.0
 +offset_bottom = 480.0
 +label_text = "Menu"
-+icon_texture = ExtResource("4_2802")
++icon_texture = ExtResource("5_9710")
 +action = 1
 +target = 1
 +font_size = 26
 diff --git a/frantic-frog/hud.tscn b/frantic-frog/hud.tscn
-index 9228ac5..55dde1b 100644
+index 9228ac5..2487537 100644
 --- a/frantic-frog/hud.tscn
 +++ b/frantic-frog/hud.tscn
 @@ -1,10 +1,185 @@
  [gd_scene format=3 uid="uid://ct4eaoepbkfnj"]
  
 -[ext_resource type="Texture2D" uid="uid://yah1undxwhx2" path="res://ENTITIES/hud.png" id="1_37p78"]
-+[ext_resource type="Theme" path="res://ui_theme.tres" id="1_7629"]
-+[ext_resource type="Script" path="res://SCRIPTS/screens/hud_screen.gd" id="2_7436"]
-+[ext_resource type="Texture2D" path="res://ENTITIES/hud.png" id="3_4010"]
-+[ext_resource type="Texture2D" path="res://icon.svg" id="4_6846"]
-+[ext_resource type="Texture2D" path="res://ENTITIES/ICON/Gear.png" id="5_3505"]
-+[ext_resource type="PackedScene" path="res://ui_button.tscn" id="6_3969"]
-+[ext_resource type="Script" path="res://SCRIPTS/virtual_stick.gd" id="7_941"]
++[ext_resource type="Theme" path="res://ui_theme.tres" id="1_4233"]
++[ext_resource type="Script" path="res://SCRIPTS/screens/hud_screen.gd" id="2_9814"]
++[ext_resource type="Texture2D" path="res://ENTITIES/hud.png" id="3_3778"]
++[ext_resource type="Texture2D" path="res://icon.svg" id="4_2014"]
++[ext_resource type="Texture2D" path="res://ENTITIES/ICON/Gear.png" id="5_1865"]
++[ext_resource type="PackedScene" path="res://ui_button.tscn" id="6_1451"]
++[ext_resource type="Script" path="res://SCRIPTS/virtual_stick.gd" id="7_2494"]
  
 -[node name="HUD" type="TextureRect" unique_id=724534076]
 -visible = false
@@ -78867,8 +78893,8 @@ index 9228ac5..55dde1b 100644
 +anchor_bottom = 1.0
 +grow_horizontal = 2
 +grow_vertical = 2
-+theme = ExtResource("1_7629")
-+script = ExtResource("2_7436")
++theme = ExtResource("1_4233")
++script = ExtResource("2_9814")
 +
 +[node name="Background" type="TextureRect" parent="."]
 +layout_mode = 1
@@ -78877,7 +78903,7 @@ index 9228ac5..55dde1b 100644
 +anchor_bottom = 1.0
 +grow_horizontal = 2
 +grow_vertical = 2
-+texture = ExtResource("3_4010")
++texture = ExtResource("3_3778")
 +expand_mode = 1
 +mouse_filter = 2
 +
@@ -78896,7 +78922,7 @@ index 9228ac5..55dde1b 100644
 +offset_top = 0.0
 +offset_right = 60.0
 +offset_bottom = 60.0
-+texture = ExtResource("4_6846")
++texture = ExtResource("4_2014")
 +expand_mode = 1
 +stretch_mode = 5
 +mouse_filter = 2
@@ -78907,7 +78933,7 @@ index 9228ac5..55dde1b 100644
 +offset_top = 0.0
 +offset_right = 126.0
 +offset_bottom = 60.0
-+texture = ExtResource("4_6846")
++texture = ExtResource("4_2014")
 +expand_mode = 1
 +stretch_mode = 5
 +mouse_filter = 2
@@ -78918,7 +78944,7 @@ index 9228ac5..55dde1b 100644
 +offset_top = 0.0
 +offset_right = 192.0
 +offset_bottom = 60.0
-+texture = ExtResource("4_6846")
++texture = ExtResource("4_2014")
 +expand_mode = 1
 +stretch_mode = 5
 +mouse_filter = 2
@@ -78929,7 +78955,7 @@ index 9228ac5..55dde1b 100644
 +offset_top = 78.0
 +offset_right = 60.0
 +offset_bottom = 118.0
-+texture = ExtResource("4_6846")
++texture = ExtResource("4_2014")
 +expand_mode = 1
 +stretch_mode = 5
 +mouse_filter = 2
@@ -78945,13 +78971,13 @@ index 9228ac5..55dde1b 100644
 +vertical_alignment = 1
 +mouse_filter = 2
 +
-+[node name="Gear" parent="." instance=ExtResource("6_3969")]
++[node name="Gear" parent="." instance=ExtResource("6_1451")]
 +layout_mode = 0
 +offset_left = 940.0
 +offset_top = 14.0
 +offset_right = 1004.0
 +offset_bottom = 78.0
-+icon_texture = ExtResource("5_3505")
++icon_texture = ExtResource("5_1865")
 +action = 1
 +target = 8
 +
@@ -78961,7 +78987,7 @@ index 9228ac5..55dde1b 100644
 +offset_top = 370.0
 +offset_right = 180.0
 +offset_bottom = 520.0
-+script = ExtResource("7_941")
++script = ExtResource("7_2494")
 +radius = 50.0
 +
 +[node name="Base" type="TextureRect" parent="Joystick"]
@@ -78970,7 +78996,7 @@ index 9228ac5..55dde1b 100644
 +offset_top = 0.0
 +offset_right = 150.0
 +offset_bottom = 150.0
-+texture = ExtResource("4_6846")
++texture = ExtResource("4_2014")
 +expand_mode = 1
 +stretch_mode = 5
 +mouse_filter = 2
@@ -78982,12 +79008,12 @@ index 9228ac5..55dde1b 100644
 +offset_top = 45.0
 +offset_right = 105.0
 +offset_bottom = 105.0
-+texture = ExtResource("4_6846")
++texture = ExtResource("4_2014")
  expand_mode = 1
 +stretch_mode = 5
 +mouse_filter = 2
 +
-+[node name="Jump" parent="." instance=ExtResource("6_3969")]
++[node name="Jump" parent="." instance=ExtResource("6_1451")]
 +layout_mode = 0
 +offset_left = 815.0
 +offset_top = 425.0
@@ -78996,7 +79022,7 @@ index 9228ac5..55dde1b 100644
 +action = 3
 +action_id = &"jump"
 +
-+[node name="Tongue" parent="." instance=ExtResource("6_3969")]
++[node name="Tongue" parent="." instance=ExtResource("6_1451")]
 +layout_mode = 0
 +offset_left = 915.0
 +offset_top = 425.0
@@ -79014,26 +79040,26 @@ index 9228ac5..55dde1b 100644
 +unique_name_in_owner = true
 +mouse_filter = 2
 +
-+[node name="DebugInsect" parent="Debug" instance=ExtResource("6_3969")]
++[node name="DebugVitoria" parent="Debug" instance=ExtResource("6_1451")]
 +layout_mode = 0
 +offset_left = 0.0
 +offset_top = 0.0
 +offset_right = 140.0
 +offset_bottom = 56.0
-+label_text = "+INSETO"
-+action = 3
-+action_id = &"debug_insect"
++label_text = "VITÓRIA"
++action = 1
++target = 9
 +font_size = 18
 +
-+[node name="DebugLife" parent="Debug" instance=ExtResource("6_3969")]
++[node name="DebugDerrota" parent="Debug" instance=ExtResource("6_1451")]
 +layout_mode = 0
 +offset_left = 150.0
 +offset_top = 0.0
 +offset_right = 290.0
 +offset_bottom = 56.0
-+label_text = "-VIDA"
-+action = 3
-+action_id = &"debug_life"
++label_text = "DERROTA"
++action = 1
++target = 10
 +font_size = 18
 diff --git a/frantic-frog/load.tscn b/frantic-frog/load.tscn
 index 6d04026..07078eb 100644
@@ -79543,22 +79569,22 @@ index 7be3604..f6c4fe1 100644
 +grow_horizontal = 2
 +grow_vertical = 2
 diff --git a/frantic-frog/pause.tscn b/frantic-frog/pause.tscn
-index b3ad88c..eb1a16a 100644
+index b3ad88c..386f43b 100644
 --- a/frantic-frog/pause.tscn
 +++ b/frantic-frog/pause.tscn
 @@ -1,10 +1,129 @@
  [gd_scene format=3 uid="uid://bg85lqjh03ysv"]
  
 -[ext_resource type="Texture2D" uid="uid://ceh8anhs7hrnq" path="res://ENTITIES/pause.png" id="1_45vjg"]
-+[ext_resource type="Theme" path="res://ui_theme.tres" id="1_7629"]
-+[ext_resource type="Script" path="res://SCRIPTS/screens/pause_screen.gd" id="2_6295"]
-+[ext_resource type="Texture2D" path="res://ENTITIES/MosquitoColetavel.png" id="3_816"]
-+[ext_resource type="Texture2D" path="res://ENTITIES/ICON/Gear.png" id="4_3505"]
-+[ext_resource type="PackedScene" path="res://ui_button.tscn" id="5_3969"]
-+[ext_resource type="Texture2D" path="res://ENTITIES/ICON/Reciclar.png" id="6_9876"]
-+[ext_resource type="Texture2D" path="res://ENTITIES/ICON/House.png" id="7_2802"]
-+[ext_resource type="Texture2D" path="res://ENTITIES/ICON/Play.png" id="8_5011"]
-+[ext_resource type="Texture2D" path="res://icon.svg" id="9_6846"]
++[ext_resource type="Theme" path="res://ui_theme.tres" id="1_4233"]
++[ext_resource type="Script" path="res://SCRIPTS/screens/pause_screen.gd" id="2_3894"]
++[ext_resource type="Texture2D" path="res://ENTITIES/MosquitoColetavel.png" id="3_8315"]
++[ext_resource type="Texture2D" path="res://ENTITIES/ICON/Gear.png" id="4_1865"]
++[ext_resource type="PackedScene" path="res://ui_button.tscn" id="5_1451"]
++[ext_resource type="Texture2D" path="res://ENTITIES/ICON/Reciclar.png" id="6_2411"]
++[ext_resource type="Texture2D" path="res://ENTITIES/ICON/House.png" id="7_9710"]
++[ext_resource type="Texture2D" path="res://ENTITIES/ICON/Play.png" id="8_2201"]
++[ext_resource type="Texture2D" path="res://icon.svg" id="9_2014"]
  
 -[node name="Pause" type="TextureRect" unique_id=199371152]
 -visible = false
@@ -79572,9 +79598,9 @@ index b3ad88c..eb1a16a 100644
 +anchor_bottom = 1.0
 +grow_horizontal = 2
 +grow_vertical = 2
-+theme = ExtResource("1_7629")
-+script = ExtResource("2_6295")
-+insect_icon = ExtResource("3_816")
++theme = ExtResource("1_4233")
++script = ExtResource("2_3894")
++insect_icon = ExtResource("3_8315")
 +cell = Vector2(42, 42)
 +
 +[node name="Dim" type="ColorRect" parent="."]
@@ -79616,50 +79642,50 @@ index b3ad88c..eb1a16a 100644
 +vertical_alignment = 1
 +mouse_filter = 2
 +
-+[node name="Configuracoes" parent="." instance=ExtResource("5_3969")]
++[node name="Configuracoes" parent="." instance=ExtResource("5_1451")]
 +layout_mode = 0
 +offset_left = 156.0
 +offset_top = 140.0
 +offset_right = 441.0
 +offset_bottom = 196.0
 +label_text = "Config."
-+icon_texture = ExtResource("4_3505")
++icon_texture = ExtResource("4_1865")
 +action = 1
 +target = 2
 +font_size = 24
 +
-+[node name="Reiniciar" parent="." instance=ExtResource("5_3969")]
++[node name="Reiniciar" parent="." instance=ExtResource("5_1451")]
 +layout_mode = 0
 +offset_left = 156.0
 +offset_top = 204.0
 +offset_right = 441.0
 +offset_bottom = 260.0
 +label_text = "Reiniciar"
-+icon_texture = ExtResource("6_9876")
-+action = 1
-+target = 6
++icon_texture = ExtResource("6_2411")
++action = 3
++action_id = &"restart"
 +font_size = 24
 +
-+[node name="Sair" parent="." instance=ExtResource("5_3969")]
++[node name="Sair" parent="." instance=ExtResource("5_1451")]
 +layout_mode = 0
 +offset_left = 156.0
 +offset_top = 268.0
 +offset_right = 441.0
 +offset_bottom = 324.0
 +label_text = "Sair"
-+icon_texture = ExtResource("7_2802")
++icon_texture = ExtResource("7_9710")
 +action = 1
 +target = 1
 +font_size = 24
 +
-+[node name="Continuar" parent="." instance=ExtResource("5_3969")]
++[node name="Continuar" parent="." instance=ExtResource("5_1451")]
 +layout_mode = 0
 +offset_left = 156.0
 +offset_top = 332.0
 +offset_right = 441.0
 +offset_bottom = 388.0
 +label_text = "Continuar"
-+icon_texture = ExtResource("8_5011")
++icon_texture = ExtResource("8_2201")
 +action = 2
 +font_size = 24
 +
@@ -79678,7 +79704,7 @@ index b3ad88c..eb1a16a 100644
 +offset_top = 140.0
 +offset_right = 860.0
 +offset_bottom = 360.0
-+texture = ExtResource("9_6846")
++texture = ExtResource("9_2014")
  expand_mode = 1
 +stretch_mode = 5
 +mouse_filter = 2
@@ -80187,10 +80213,10 @@ index 514069e..0ee32b9 100644
 +mouse_filter = 2
 diff --git a/frantic-frog/tests/test_flow.gd b/frantic-frog/tests/test_flow.gd
 new file mode 100644
-index 0000000..9bf8fc1
+index 0000000..ed64d63
 --- /dev/null
 +++ b/frantic-frog/tests/test_flow.gd
-@@ -0,0 +1,116 @@
+@@ -0,0 +1,131 @@
 +extends SceneTree
 +## Smoke test do fluxo. Rodar: godot --headless --path . --script res://tests/test_flow.gd
 +
@@ -80285,14 +80311,29 @@ index 0000000..9bf8fc1
 +    await wait(0.6)
 +    expect(st() == "VITORIA" and vis("HUD") and vis("Vitoria"), "10 insetos -> VITORIA sobre HUD")
 +    await press("Vitoria/Again")
++    expect(st() == "HUD" and m.session.insects == 0 and not vis("Vitoria"), "Reiniciar (vitoria) -> HUD direto, partida zerada")
++    await press("HUD/Debug/DebugDerrota")
++    expect(st() == "DERROTA" and vis("HUD"), "debug DERROTA -> DERROTA")
++    await press("Derrota/Again")
++    expect(st() == "HUD" and m.session.lives == 3, "Reiniciar (derrota) -> HUD")
++    await press("HUD/Debug/DebugVitoria")
++    expect(st() == "VITORIA", "debug VITORIA -> VITORIA")
++    await press("Vitoria/Menu")
++    expect(st() == "MENU", "VITORIA -> MENU")
++    await press("Menu/Jogar")
++    await press("Save/Slot0")
 +    await wait(2.5)
-+    expect(st() == "HUD" and m.session.insects == 0, "Continuar -> LOADING -> HUD, partida zerada")
++    expect(st() == "HUD", "SAVE -> LOADING -> HUD")
 +    await press("HUD/Gear")
 +    expect(st() == "PAUSE" and vis("HUD") and vis("Pause"), "gear -> PAUSE sobre HUD")
 +    await press("Pause/Configuracoes")
 +    expect(st() == "SETTINGS" and not vis("HUD"), "PAUSE -> SETTINGS")
 +    await press("Settings/Voltar")
 +    expect(st() == "PAUSE" and vis("HUD"), "SETTINGS -Voltar-> PAUSE com HUD por baixo")
++    m.session.collect_insect()
++    await press("Pause/Reiniciar")
++    expect(st() == "HUD" and m.session.insects == 0 and not vis("Pause"), "Pause Reiniciar -> HUD direto, partida zerada")
++    await press("HUD/Gear")
 +    await press("Pause/Continuar")
 +    expect(st() == "HUD" and not vis("Pause"), "Continuar -> HUD")
 +    m.session.lose_life(); m.session.lose_life(); m.session.lose_life()
@@ -80522,17 +80563,18 @@ index 0000000..310f4c4
 +SlotButton/styles/normal = SubResource("slot_normal")
 +SlotButton/styles/pressed = SubResource("slot_pressed")
 diff --git a/frantic-frog/vitoria.tscn b/frantic-frog/vitoria.tscn
-index 5d6a808..c9ef19b 100644
+index 5d6a808..fcaf9c1 100644
 --- a/frantic-frog/vitoria.tscn
 +++ b/frantic-frog/vitoria.tscn
-@@ -1,10 +1,61 @@
+@@ -1,10 +1,62 @@
  [gd_scene format=3 uid="uid://br0uwl6dy4mg7"]
  
 -[ext_resource type="Texture2D" uid="uid://dstc2l3ju65gs" path="res://ENTITIES/vitoria.png" id="1_8wiqx"]
-+[ext_resource type="Theme" path="res://ui_theme.tres" id="1_7629"]
-+[ext_resource type="Script" path="res://SCRIPTS/screens/vitoria_screen.gd" id="2_7420"]
-+[ext_resource type="PackedScene" path="res://ui_button.tscn" id="3_3969"]
-+[ext_resource type="Texture2D" path="res://ENTITIES/ICON/House.png" id="4_2802"]
++[ext_resource type="Theme" path="res://ui_theme.tres" id="1_4233"]
++[ext_resource type="Script" path="res://SCRIPTS/screens/vitoria_screen.gd" id="2_3118"]
++[ext_resource type="Texture2D" path="res://ENTITIES/ICON/Reciclar.png" id="3_2411"]
++[ext_resource type="PackedScene" path="res://ui_button.tscn" id="4_1451"]
++[ext_resource type="Texture2D" path="res://ENTITIES/ICON/House.png" id="5_9710"]
  
 -[node name="Vitoria" type="TextureRect" unique_id=989595103]
 -visible = false
@@ -80543,8 +80585,8 @@ index 5d6a808..c9ef19b 100644
 +anchor_bottom = 1.0
 +grow_horizontal = 2
 +grow_vertical = 2
-+theme = ExtResource("1_7629")
-+script = ExtResource("2_7420")
++theme = ExtResource("1_4233")
++script = ExtResource("2_3118")
 +
 +[node name="Dim" type="ColorRect" parent="."]
 +layout_mode = 1
@@ -80570,26 +80612,26 @@ index 5d6a808..c9ef19b 100644
 +vertical_alignment = 1
 +mouse_filter = 2
 +
-+[node name="Again" parent="." instance=ExtResource("3_3969")]
++[node name="Again" parent="." instance=ExtResource("4_1451")]
 +layout_mode = 0
 +offset_left = 270.0
 +offset_top = 390.0
 +offset_right = 500.0
 +offset_bottom = 480.0
-+icon_ratio = 0.0
-+label_text = "Continuar"
-+action = 1
-+target = 6
++label_text = "Reiniciar"
++icon_texture = ExtResource("3_2411")
++action = 3
++action_id = &"restart"
 +font_size = 26
 +
-+[node name="Menu" parent="." instance=ExtResource("3_3969")]
++[node name="Menu" parent="." instance=ExtResource("4_1451")]
 +layout_mode = 0
 +offset_left = 520.0
 +offset_top = 390.0
 +offset_right = 750.0
 +offset_bottom = 480.0
 +label_text = "Menu"
-+icon_texture = ExtResource("4_2802")
++icon_texture = ExtResource("5_9710")
 +action = 1
 +target = 1
 +font_size = 26

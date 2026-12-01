@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://weg1tsk67pr6"]
 
-[ext_resource type="Theme" path="res://ui_theme.tres" id="1_7629"]
-[ext_resource type="Script" path="res://SCRIPTS/screens/loading_screen.gd" id="2_2153"]
-[ext_resource type="Texture2D" path="res://ENTITIES/background.png" id="3_5554"]
-[ext_resource type="Texture2D" path="res://ENTITIES/ICON/Reciclar.png" id="4_9876"]
+[ext_resource type="Theme" uid="uid://dylhf5y5fa4hi" path="res://ui_theme.tres" id="1_7629"]
+[ext_resource type="Script" uid="uid://b27ihmhfgi0no" path="res://SCRIPTS/screens/loading_screen.gd" id="2_2153"]
+[ext_resource type="Texture2D" uid="uid://codsc7vmipvl3" path="res://ENTITIES/background.png" id="3_5554"]
+[ext_resource type="Texture2D" uid="uid://cxh2d3v1xoho6" path="res://ENTITIES/ICON/Reciclar.png" id="4_9876"]
 
-[node name="Load" type="Control"]
+[node name="Load" type="Control" unique_id=610208070]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,39 +15,39 @@ grow_vertical = 2
 theme = ExtResource("1_7629")
 script = ExtResource("2_2153")
 
-[node name="Background" type="TextureRect" parent="."]
+[node name="Background" type="TextureRect" parent="." unique_id=941182554]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("3_5554")
 expand_mode = 1
-mouse_filter = 2
 
-[node name="Recycle" type="TextureRect" parent="."]
+[node name="Recycle" type="TextureRect" parent="." unique_id=1015725363]
 layout_mode = 0
 offset_left = 229.0
 offset_top = 174.0
 offset_right = 344.0
 offset_bottom = 289.0
+mouse_filter = 2
 texture = ExtResource("4_9876")
 expand_mode = 1
-mouse_filter = 2
 
-[node name="Tip" type="Label" parent="."]
+[node name="Tip" type="Label" parent="." unique_id=306790761]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 350.0
 offset_top = 200.0
 offset_right = 860.0
 offset_bottom = 320.0
-unique_name_in_owner = true
+theme_override_font_sizes/font_size = 16
 vertical_alignment = 1
 autowrap_mode = 3
-mouse_filter = 2
 
-[node name="Hint" type="Label" parent="."]
+[node name="Hint" type="Label" parent="." unique_id=663526287]
 layout_mode = 0
 offset_left = 316.0
 offset_top = 446.0
@@ -56,13 +56,12 @@ offset_bottom = 474.0
 text = "Carregando ..."
 horizontal_alignment = 1
 vertical_alignment = 1
-mouse_filter = 2
 
-[node name="Bar" type="ProgressBar" parent="."]
+[node name="Bar" type="ProgressBar" parent="." unique_id=814651352]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 340.0
 offset_top = 478.0
 offset_right = 680.0
 offset_bottom = 505.0
-unique_name_in_owner = true
 mouse_filter = 2

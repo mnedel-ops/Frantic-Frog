@@ -9,7 +9,7 @@ region = Rect2(392, 57, 367, 270)
 
 [resource]
 script = ExtResource("1_s")
-display_name = "Rinoceronte"
+display_name = "Besouro rinoceronte"
 description = "Forte e resistente, empurra obstáculos grandes."
 portrait = SubResource("at")
 color = Color(0.482, 0.827, 0.29, 1)

@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://d0tdmkkkehlfb" path="res://ENTITIES/ICON/Voltar.png" id="4_8805"]
 [ext_resource type="PackedScene" uid="uid://d2lu3r2v8r2c4" path="res://ui_button.tscn" id="5_3969"]
 [ext_resource type="Texture2D" uid="uid://cl0vn8ope8d7o" path="res://ENTITIES/ICON/House.png" id="6_2802"]
-[ext_resource type="PackedScene" path="res://save_slot.tscn" id="7_525"]
+[ext_resource type="PackedScene" uid="uid://dr60gw43277cp" path="res://save_slot.tscn" id="7_525"]
 
 [node name="Save" type="Control" unique_id=782597199]
 layout_mode = 3

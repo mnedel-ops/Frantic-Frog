@@ -9,7 +9,7 @@ region = Rect2(384, 348, 342, 295)
 
 [resource]
 script = ExtResource("1_s")
-display_name = "Asa-de-vidro"
+display_name = "Borboleta-vidro"
 description = "Suas asas transparentes quase não são vistas."
 portrait = SubResource("at")
 color = Color(0.482, 0.827, 0.29, 1)

@@ -9,7 +9,7 @@ region = Rect2(1152, 687, 352, 297)
 
 [resource]
 script = ExtResource("1_s")
-display_name = "Cobra"
+display_name = "Jequitiranabóia"
 description = "Controla pragas e mantém o equilíbrio."
 portrait = SubResource("at")
 color = Color(0.69, 0.38, 1, 1)

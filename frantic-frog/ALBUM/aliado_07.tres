@@ -9,7 +9,7 @@ region = Rect2(777, 354, 363, 328)
 
 [resource]
 script = ExtResource("1_s")
-display_name = "Louva-a-deus"
+display_name = "Louva-a-deus-folha-morta"
 description = "Imita uma folha seca para caçar pragas."
 portrait = SubResource("at")
 color = Color(0.29, 0.659, 1, 1)
