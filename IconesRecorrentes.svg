@@ -22,9 +22,9 @@
      inkscape:pageopacity="0.0"
      inkscape:pagecheckerboard="0"
      inkscape:deskcolor="#d1d1d1"
-     inkscape:zoom="1"
-     inkscape:cx="376.49999"
-     inkscape:cy="293.99999"
+     inkscape:zoom="1.4142136"
+     inkscape:cx="998.78833"
+     inkscape:cy="77.781746"
      inkscape:window-width="1920"
      inkscape:window-height="1014"
      inkscape:window-x="0"
@@ -5871,7 +5871,7 @@
        inkscape:export-xdpi="96"
        inkscape:export-ydpi="96"
        inkscape:label="BordaBotao" /><path
-       style="fill:#6dde00;stroke:#000000;stroke-width:0;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal;filter:url(#filter1272)"
+       style="fill:#787878;stroke:#000000;stroke-width:0;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal;filter:url(#filter1272);fill-opacity:1"
        id="path1274"
        width="116.67262"
        height="116.67262"
@@ -5895,7 +5895,7 @@
        sodipodi:type="rect"
        d="M 915.95453,415.73715 H 1259.949 a 20,20 45 0 1 20,20 v 24.16652 a 20,20 135 0 1 -20,20 H 915.95453 a 20,20 45 0 1 -20,-20 v -24.16652 a 20,20 135 0 1 20,-20 z"
        inkscape:path-effect="#path-effect1292"
-       transform="translate(90,-250)" /><path
+       transform="translate(90,-206)" /><path
        style="display:inline;fill:#798900;fill-opacity:1;stroke:#000000;stroke-width:0;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal;filter:url(#filter1294)"
        id="path1292"
        width="383.99451"
@@ -6096,7 +6096,7 @@
        inkscape:export-filename="frantic-frog/ENTITIES/CartaTexto.png"
        inkscape:export-xdpi="96"
        inkscape:export-ydpi="96"><path
-         style="display:inline;fill:#f8daa5;stroke:#975813;stroke-width:3.35345;stroke-opacity:1;fill-opacity:1"
+         style="display:inline;fill:#f8daa5;fill-opacity:1;stroke:#975813;stroke-width:3.35345;stroke-opacity:1"
          id="rect38"
          width="256"
          height="119.15433"
