@@ -1,0 +1,156 @@
+[gd_resource type="Theme" format=3 uid="uid://dylhf5y5fa4hi"]
+
+[ext_resource type="Texture2D" uid="uid://ccbn80cjgvct" path="res://ENTITIES/barraLoad.png" id="bar_bg_tex"]
+[ext_resource type="Texture2D" uid="uid://bbpyy7g8tk1qd" path="res://ENTITIES/BarraProgresso.png" id="bar_fill_tex"]
+[ext_resource type="Texture2D" uid="uid://dplp13w86gr5c" path="res://ENTITIES/botao.png" id="btn_tex"]
+[ext_resource type="Texture2D" uid="uid://c83onh1vvsgfd" path="res://ENTITIES/CartaTexto.png" id="cartatexto_tex"]
+[ext_resource type="Texture2D" uid="uid://bbkpfmdm7nkge" path="res://ENTITIES/Carta.png" id="carta_tex"]
+[ext_resource type="FontFile" uid="uid://ydgo8y42u3tl" path="res://ENTITIES/FONT/super-comic-font/SuperComic-qZg62.ttf" id="font"]
+[ext_resource type="Texture2D" uid="uid://csns5egkgm0xu" path="res://ENTITIES/pausePainel.png" id="pause_tex"]
+[ext_resource type="Texture2D" uid="uid://dg2umylm8fnsr" path="res://ENTITIES/SaveNeutro.png" id="save_content_tex"]
+[ext_resource type="Texture2D" uid="uid://3onascbx12mp" path="res://ENTITIES/SaveSelecionado.png" id="save_selected_tex"]
+[ext_resource type="Texture2D" uid="uid://bn7hm0gkfqbag" path="res://ENTITIES/CaixaSalvamento.png" id="slot_tex"]
+
+[sub_resource type="StyleBoxTexture" id="board"]
+texture = ExtResource("pause_tex")
+texture_margin_left = 60.0
+texture_margin_top = 60.0
+texture_margin_right = 60.0
+texture_margin_bottom = 60.0
+
+[sub_resource type="StyleBoxTexture" id="btn_disabled"]
+texture = ExtResource("btn_tex")
+texture_margin_left = 30.0
+texture_margin_top = 51.0
+texture_margin_right = 30.0
+texture_margin_bottom = 51.0
+region_rect = Rect2(29, 29, 121, 121)
+modulate_color = Color(0.5, 0.5, 0.5, 0.85)
+
+[sub_resource type="StyleBoxEmpty" id="btn_focus"]
+
+[sub_resource type="StyleBoxTexture" id="btn_hover"]
+texture = ExtResource("btn_tex")
+texture_margin_left = 30.0
+texture_margin_top = 51.0
+texture_margin_right = 30.0
+texture_margin_bottom = 51.0
+region_rect = Rect2(29, 29, 121, 121)
+modulate_color = Color(1.12, 1.12, 1.12, 1)
+
+[sub_resource type="StyleBoxTexture" id="btn_pressed"]
+texture = ExtResource("btn_tex")
+texture_margin_left = 30.0
+texture_margin_top = 51.0
+texture_margin_right = 30.0
+texture_margin_bottom = 51.0
+region_rect = Rect2(29, 29, 121, 121)
+modulate_color = Color(0.82, 0.82, 0.82, 1)
+
+[sub_resource type="StyleBoxTexture" id="btn_normal"]
+texture = ExtResource("btn_tex")
+texture_margin_left = 30.0
+texture_margin_top = 51.0
+texture_margin_right = 30.0
+texture_margin_bottom = 51.0
+region_rect = Rect2(29, 29, 121, 121)
+
+[sub_resource type="StyleBoxTexture" id="card_frame"]
+texture = ExtResource("carta_tex")
+texture_margin_left = 30.0
+texture_margin_top = 30.0
+texture_margin_right = 30.0
+texture_margin_bottom = 30.0
+
+[sub_resource type="StyleBoxTexture" id="card_plate"]
+texture = ExtResource("cartatexto_tex")
+texture_margin_left = 24.0
+texture_margin_top = 24.0
+texture_margin_right = 24.0
+texture_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxTexture" id="bar_bg"]
+texture = ExtResource("bar_bg_tex")
+texture_margin_left = 10.0
+texture_margin_right = 10.0
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+region_rect = Rect2(73, 74, 403, 82)
+
+[sub_resource type="StyleBoxTexture" id="bar_fill"]
+texture = ExtResource("bar_fill_tex")
+region_rect = Rect2(20, 31, 257, 65)
+
+[sub_resource type="StyleBoxTexture" id="slot_hover"]
+texture = ExtResource("slot_tex")
+texture_margin_left = 40.0
+texture_margin_top = 40.0
+texture_margin_right = 40.0
+texture_margin_bottom = 40.0
+modulate_color = Color(1.1, 1.1, 1.1, 1)
+
+[sub_resource type="StyleBoxTexture" id="slot_normal"]
+texture = ExtResource("slot_tex")
+texture_margin_left = 40.0
+texture_margin_top = 40.0
+texture_margin_right = 40.0
+texture_margin_bottom = 40.0
+
+[sub_resource type="StyleBoxTexture" id="slot_pressed"]
+texture = ExtResource("slot_tex")
+texture_margin_left = 40.0
+texture_margin_top = 40.0
+texture_margin_right = 40.0
+texture_margin_bottom = 40.0
+modulate_color = Color(0.85, 0.85, 0.85, 1)
+
+[sub_resource type="FontVariation" id="font_var"]
+base_font = ExtResource("font")
+spacing_glyph = 2
+
+[resource]
+default_font = SubResource("font_var")
+default_font_size = 28
+Board/base_type = &"Panel"
+Board/styles/panel = SubResource("board")
+Button/styles/disabled = SubResource("btn_disabled")
+Button/styles/focus = SubResource("btn_focus")
+Button/styles/hover = SubResource("btn_hover")
+Button/styles/hover_pressed = SubResource("btn_pressed")
+Button/styles/normal = SubResource("btn_normal")
+Button/styles/pressed = SubResource("btn_pressed")
+CardFrame/base_type = &"Panel"
+CardFrame/styles/panel = SubResource("card_frame")
+CardName/base_type = &"Label"
+CardName/colors/font_color = Color(0.3, 0.17, 0.05, 1)
+CardName/constants/outline_size = 0
+CardName/font_sizes/font_size = 20
+CardPlate/base_type = &"Panel"
+CardPlate/styles/panel = SubResource("card_plate")
+CardText/base_type = &"Label"
+CardText/colors/font_color = Color(0.3, 0.17, 0.05, 1)
+CardText/constants/outline_size = 0
+CardText/font_sizes/font_size = 14
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0.18, 0.09, 0.02, 1)
+Label/constants/outline_size = 8
+Label/font_sizes/font_size = 32
+LabelTitle/base_type = &"Label"
+LabelTitle/font_sizes/font_size = 44
+PageDots/colors/active = Color(0.48, 0.85, 0.22, 1)
+PageDots/colors/inactive = Color(0.35, 0.4, 0.3, 1)
+PageDots/constants/radius = 9
+PageDots/constants/spacing = 14
+ProgressBar/constants/outline_size = 6
+ProgressBar/font_sizes/font_size = 24
+ProgressBar/styles/background = SubResource("bar_bg")
+ProgressBar/styles/fill = SubResource("bar_fill")
+SlotButton/base_type = &"Button"
+SlotButton/icons/content = ExtResource("save_content_tex")
+SlotButton/icons/selected = ExtResource("save_selected_tex")
+SlotButton/styles/focus = SubResource("btn_focus")
+SlotButton/styles/hover = SubResource("slot_hover")
+SlotButton/styles/normal = SubResource("slot_normal")
+SlotButton/styles/pressed = SubResource("slot_pressed")

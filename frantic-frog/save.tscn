@@ -1,10 +1,78 @@
 [gd_scene format=3 uid="uid://bvh3swmodlvon"]
 
-[ext_resource type="Texture2D" uid="uid://d2fphbctoqvt4" path="res://ENTITIES/escolherSave.png" id="1_tknle"]
+[ext_resource type="Theme" uid="uid://dylhf5y5fa4hi" path="res://ui_theme.tres" id="1_7629"]
+[ext_resource type="Script" uid="uid://d2n6johdlq81o" path="res://SCRIPTS/screens/save_screen.gd" id="2_6704"]
+[ext_resource type="Texture2D" uid="uid://codsc7vmipvl3" path="res://ENTITIES/background.png" id="3_b20gq"]
+[ext_resource type="Texture2D" uid="uid://d0tdmkkkehlfb" path="res://ENTITIES/ICON/Voltar.png" id="4_8805"]
+[ext_resource type="PackedScene" uid="uid://d2lu3r2v8r2c4" path="res://ui_button.tscn" id="5_3969"]
+[ext_resource type="Texture2D" uid="uid://cl0vn8ope8d7o" path="res://ENTITIES/ICON/House.png" id="6_2802"]
+[ext_resource type="PackedScene" path="res://save_slot.tscn" id="7_525"]
 
-[node name="Save" type="TextureRect" unique_id=1782819045]
-visible = false
-offset_right = 1020.0
-offset_bottom = 540.0
-texture = ExtResource("1_tknle")
+[node name="Save" type="Control" unique_id=782597199]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_7629")
+script = ExtResource("2_6704")
+
+[node name="Background" type="TextureRect" parent="." unique_id=12212001]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_b20gq")
 expand_mode = 1
+
+[node name="Voltar" parent="." unique_id=237278187 instance=ExtResource("5_3969")]
+self_modulate = Color(0.37591258, 0.64957917, 1, 1)
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 162.0
+offset_bottom = 118.0
+icon_texture = ExtResource("4_8805")
+tint = Color(0.37591258, 0.64957917, 1, 1)
+action = 2
+
+[node name="Menu" parent="." unique_id=675883590 instance=ExtResource("5_3969")]
+self_modulate = Color(0.9961869, 0.2977568, 0.99999994, 1)
+layout_mode = 0
+offset_left = 876.0
+offset_top = 16.0
+offset_right = 1004.0
+offset_bottom = 118.0
+icon_texture = ExtResource("6_2802")
+tint = Color(0.9961869, 0.2977568, 0.99999994, 1)
+action = 1
+
+[node name="Slot0" parent="." unique_id=1583098789 instance=ExtResource("7_525")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 242.0
+offset_top = 33.0
+offset_right = 812.0
+offset_bottom = 211.0
+
+[node name="Slot1" parent="." unique_id=1709119684 instance=ExtResource("7_525")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 242.0
+offset_top = 197.0
+offset_right = 812.0
+offset_bottom = 375.0
+slot_index = 1
+
+[node name="Slot2" parent="." unique_id=1019299721 instance=ExtResource("7_525")]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 242.0
+offset_top = 356.0
+offset_right = 812.0
+offset_bottom = 534.0
+slot_index = 2

@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dr60gw43277cp"]
+
+[ext_resource type="Theme" uid="uid://dylhf5y5fa4hi" path="res://ui_theme.tres" id="1_7629"]
+[ext_resource type="Script" uid="uid://1hneor5ps8l8" path="res://SCRIPTS/screens/save_slot.gd" id="2_5914"]
+
+[node name="SaveSlot" type="Button" unique_id=1522389214]
+offset_right = 570.0
+offset_bottom = 178.0
+theme = ExtResource("1_7629")
+theme_type_variation = &"SlotButton"
+script = ExtResource("2_5914")
+
+[node name="Portrait" type="TextureRect" parent="." unique_id=229871445]
+visible = false
+layout_mode = 0
+offset_left = 17.0
+offset_top = 23.0
+offset_right = 143.0
+offset_bottom = 117.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="." unique_id=69862338]
+layout_mode = 0
+offset_left = 164.0
+offset_top = 33.0
+offset_right = 363.0
+offset_bottom = 77.0
+theme_override_font_sizes/font_size = 19
+text = "Arquivo"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Stats" type="Label" parent="." unique_id=710057071]
+layout_mode = 0
+offset_left = 146.0
+offset_top = 74.0
+offset_right = 546.0
+offset_bottom = 134.0
+text = "Vazio"
+horizontal_alignment = 1
+vertical_alignment = 1

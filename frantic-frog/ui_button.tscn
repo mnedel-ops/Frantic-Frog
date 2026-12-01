@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://d2lu3r2v8r2c4"]
+
+[ext_resource type="Theme" uid="uid://dylhf5y5fa4hi" path="res://ui_theme.tres" id="1_7629"]
+[ext_resource type="Script" uid="uid://b30r38jo0mfyr" path="res://SCRIPTS/ui_button.gd" id="2_1704"]
+
+[node name="UIButton" type="Button" unique_id=1415433466]
+custom_minimum_size = Vector2(60, 40)
+offset_right = 298.0
+offset_bottom = 102.0
+theme = ExtResource("1_7629")
+script = ExtResource("2_1704")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1805243928]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 10.0
+offset_right = -4.0
+offset_bottom = -10.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="." unique_id=910226463]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_right = -14.0
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true

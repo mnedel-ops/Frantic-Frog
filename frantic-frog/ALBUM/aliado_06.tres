@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AlbumEntry" format=3 uid="uid://coxx5rj1r5gan"]
+
+[ext_resource type="Script" uid="uid://s3xt2dbd146j" path="res://SCRIPTS/album_entry.gd" id="1_s"]
+[ext_resource type="Texture2D" uid="uid://b52y6giaa0vim" path="res://ENTITIES/PORTRAITS/AmigosSheetCutout.png" id="2_t"]
+
+[sub_resource type="AtlasTexture" id="at"]
+atlas = ExtResource("2_t")
+region = Rect2(384, 348, 342, 295)
+
+[resource]
+script = ExtResource("1_s")
+display_name = "Asa-de-vidro"
+description = "Suas asas transparentes quase não são vistas."
+portrait = SubResource("at")
+color = Color(0.482, 0.827, 0.29, 1)

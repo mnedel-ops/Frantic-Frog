@@ -1,10 +1,95 @@
 [gd_scene format=3 uid="uid://br0uwl6dy4mg7"]
 
-[ext_resource type="Texture2D" uid="uid://dstc2l3ju65gs" path="res://ENTITIES/vitoria.png" id="1_8wiqx"]
+[ext_resource type="Theme" uid="uid://dylhf5y5fa4hi" path="res://ui_theme.tres" id="1_7629"]
+[ext_resource type="Script" uid="uid://dc76gqygu1tcj" path="res://SCRIPTS/screens/vitoria_screen.gd" id="2_7420"]
+[ext_resource type="PackedScene" uid="uid://d2lu3r2v8r2c4" path="res://ui_button.tscn" id="3_3969"]
+[ext_resource type="Texture2D" uid="uid://cl0vn8ope8d7o" path="res://ENTITIES/ICON/House.png" id="4_2802"]
+[ext_resource type="Texture2D" uid="uid://7arntjjigtcr" path="res://ENTITIES/PoseVitoria.png" id="5_dnyi4"]
+[ext_resource type="Texture2D" uid="uid://b52y6giaa0vim" path="res://ENTITIES/PORTRAITS/AmigosSheetCutout.png" id="6_g6bra"]
+[ext_resource type="Texture2D" uid="uid://dvbt2dqvgdfms" path="res://ENTITIES/PORTRAITS/AdversariosSheetCutout.png" id="7_iidgq"]
 
-[node name="Vitoria" type="TextureRect" unique_id=989595103]
-visible = false
+[sub_resource type="AtlasTexture" id="AtlasTexture_7okcs"]
+atlas = ExtResource("6_g6bra")
+region = Rect2(40, 40, 330, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hk3b"]
+atlas = ExtResource("7_iidgq")
+region = Rect2(400, 410, 360, 220)
+
+[node name="Vitoria" type="Control" unique_id=1187551033]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_7629")
+script = ExtResource("2_7420")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=2109592376]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.25)
+
+[node name="Title" type="Label" parent="." unique_id=2012991573]
+layout_mode = 0
+offset_top = 60.0
 offset_right = 1020.0
-offset_bottom = 540.0
-texture = ExtResource("1_8wiqx")
+offset_bottom = 170.0
+theme_type_variation = &"LabelTitle"
+text = "Vitória!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Again" parent="." unique_id=583683244 instance=ExtResource("3_3969")]
+layout_mode = 0
+offset_left = 270.0
+offset_top = 390.0
+offset_right = 500.0
+offset_bottom = 480.0
+label_text = "Continuar"
+icon_ratio = 0.0
+font_size = 26
+action = 1
+target = 6
+
+[node name="Menu" parent="." unique_id=1539755857 instance=ExtResource("3_3969")]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 390.0
+offset_right = 750.0
+offset_bottom = 480.0
+label_text = "Menu"
+icon_texture = ExtResource("4_2802")
+font_size = 26
+action = 1
+
+[node name="SApo" type="TextureRect" parent="." unique_id=1525377918]
+layout_mode = 0
+offset_left = 660.0
+offset_top = 118.0
+offset_right = 877.0
+offset_bottom = 398.0
+texture = ExtResource("5_dnyi4")
+
+[node name="aliado" type="TextureRect" parent="." unique_id=758648749]
+layout_mode = 0
+offset_left = 69.8889
+offset_top = 170.0
+offset_right = 281.3333
+offset_bottom = 343.0
+texture = SubResource("AtlasTexture_7okcs")
+expand_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1278702363]
+layout_mode = 0
+offset_left = 301.0
+offset_top = 169.0
+offset_right = 604.0
+offset_bottom = 349.0
+texture = SubResource("AtlasTexture_8hk3b")
 expand_mode = 1

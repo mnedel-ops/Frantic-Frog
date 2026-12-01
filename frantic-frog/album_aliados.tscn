@@ -1,10 +1,110 @@
 [gd_scene format=3 uid="uid://d06v0405e5a0v"]
 
-[ext_resource type="Texture2D" uid="uid://cd6sij4ts0ps7" path="res://ENTITIES/albumAliados.png" id="1_vaqnd"]
+[ext_resource type="Theme" uid="uid://dylhf5y5fa4hi" path="res://ui_theme.tres" id="1_7629"]
+[ext_resource type="Script" uid="uid://cmmudcte3341p" path="res://SCRIPTS/screens/album_aliados_screen.gd" id="2_9145"]
+[ext_resource type="PackedScene" path="res://album_card.tscn" id="3_8209"]
+[ext_resource type="Script" uid="uid://s3xt2dbd146j" path="res://SCRIPTS/album_entry.gd" id="4_8362"]
+[ext_resource type="Resource" uid="uid://bsxk88p8u34jn" path="res://ALBUM/aliado_01.tres" id="5_9089"]
+[ext_resource type="Resource" uid="uid://ce0eh1ih1pl1p" path="res://ALBUM/aliado_02.tres" id="6_7987"]
+[ext_resource type="Resource" uid="uid://c1anlk53dyf3x" path="res://ALBUM/aliado_03.tres" id="7_942"]
+[ext_resource type="Resource" uid="uid://0pmex2v6hfou" path="res://ALBUM/aliado_04.tres" id="8_1286"]
+[ext_resource type="Resource" uid="uid://5dss5nxfl7jg" path="res://ALBUM/aliado_05.tres" id="9_7812"]
+[ext_resource type="Resource" uid="uid://coxx5rj1r5gan" path="res://ALBUM/aliado_06.tres" id="10_2129"]
+[ext_resource type="Resource" uid="uid://b4di45dfxjejt" path="res://ALBUM/aliado_07.tres" id="11_1301"]
+[ext_resource type="Resource" uid="uid://bbypfvx0srl6v" path="res://ALBUM/aliado_08.tres" id="12_2444"]
+[ext_resource type="Resource" uid="uid://hgspvcwdw8sa" path="res://ALBUM/aliado_09.tres" id="13_6999"]
+[ext_resource type="Resource" uid="uid://dsrrsv732okls" path="res://ALBUM/aliado_10.tres" id="14_5243"]
+[ext_resource type="Resource" uid="uid://cx2bdfx8uhhtb" path="res://ALBUM/aliado_11.tres" id="15_1711"]
+[ext_resource type="Resource" uid="uid://dt2h4b61ncyi3" path="res://ALBUM/aliado_12.tres" id="16_3728"]
+[ext_resource type="Texture2D" uid="uid://codsc7vmipvl3" path="res://ENTITIES/background.png" id="17_u5urj"]
+[ext_resource type="Texture2D" uid="uid://d0tdmkkkehlfb" path="res://ENTITIES/ICON/Voltar.png" id="18_8805"]
+[ext_resource type="PackedScene" uid="uid://d2lu3r2v8r2c4" path="res://ui_button.tscn" id="19_3969"]
+[ext_resource type="Texture2D" uid="uid://cl0vn8ope8d7o" path="res://ENTITIES/ICON/House.png" id="20_2802"]
+[ext_resource type="Script" uid="uid://cvbs8kmng2nxt" path="res://SCRIPTS/swipe_carousel.gd" id="21_3187"]
+[ext_resource type="Script" uid="uid://cfdrd23s10dig" path="res://SCRIPTS/page_dots.gd" id="22_8470"]
 
-[node name="AlbumAliados" type="TextureRect" unique_id=51238159]
-visible = false
-offset_right = 1020.0
-offset_bottom = 540.0
-texture = ExtResource("1_vaqnd")
+[node name="AlbumAliados" type="Control" unique_id=1377603781]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_7629")
+script = ExtResource("2_9145")
+entries = Array[ExtResource("4_8362")]([ExtResource("5_9089"), ExtResource("6_7987"), ExtResource("7_942"), ExtResource("8_1286"), ExtResource("9_7812"), ExtResource("10_2129"), ExtResource("11_1301"), ExtResource("12_2444"), ExtResource("13_6999"), ExtResource("14_5243"), ExtResource("15_1711"), ExtResource("16_3728")])
+card_scene = ExtResource("3_8209")
+
+[node name="Background" type="TextureRect" parent="." unique_id=590797347]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("17_u5urj")
 expand_mode = 1
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1504743481]
+layout_mode = 0
+offset_left = 169.0
+offset_top = 26.0
+offset_right = 874.0
+offset_bottom = 109.0
+color = Color(0, 0, 0, 0.5568628)
+
+[node name="Voltar" parent="." unique_id=1324088708 instance=ExtResource("19_3969")]
+self_modulate = Color(0.3764706, 0.6509804, 1, 1)
+layout_mode = 0
+offset_left = 12.0
+offset_top = 14.0
+offset_right = 254.0
+offset_bottom = 116.0
+label_text = "Voltar"
+icon_texture = ExtResource("18_8805")
+font_size = 28
+tint = Color(0.3764706, 0.6509804, 1, 1)
+action = 2
+
+[node name="Menu" parent="." unique_id=1797425849 instance=ExtResource("19_3969")]
+self_modulate = Color(0.99607843, 0.29803923, 1, 1)
+layout_mode = 0
+offset_left = 796.0
+offset_top = 14.0
+offset_right = 1009.0
+offset_bottom = 116.0
+label_text = "Menu"
+icon_texture = ExtResource("20_2802")
+font_size = 28
+tint = Color(0.99607843, 0.29803923, 1, 1)
+action = 1
+
+[node name="Title" type="Label" parent="." unique_id=1887683818]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 29.0
+offset_right = 780.0
+offset_bottom = 109.0
+theme_type_variation = &"LabelTitle"
+text = "Aliados"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Carousel" type="Control" parent="." unique_id=352503521]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_top = 130.0
+offset_right = 1020.0
+offset_bottom = 460.0
+script = ExtResource("21_3187")
+
+[node name="Dots" type="Control" parent="." unique_id=1965080824]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = 210.0
+offset_top = 468.0
+offset_right = 810.0
+offset_bottom = 494.0
+mouse_filter = 2
+script = ExtResource("22_8470")

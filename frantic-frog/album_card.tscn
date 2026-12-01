@@ -1,0 +1,64 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://ui_theme.tres" id="1_7629"]
+[ext_resource type="Script" path="res://SCRIPTS/screens/album_card.gd" id="2_7918"]
+
+[node name="AlbumCard" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 230.0
+offset_bottom = 332.0
+theme = ExtResource("1_7629")
+script = ExtResource("2_7918")
+
+[node name="Frame" type="Panel" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_type_variation = &"CardFrame"
+
+[node name="Portrait" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 214.0
+offset_bottom = 184.0
+unique_name_in_owner = true
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Plate" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 188.0
+offset_right = 219.0
+offset_bottom = 323.0
+theme_type_variation = &"CardPlate"
+
+[node name="CardName" type="Label" parent="."]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 194.0
+offset_right = 210.0
+offset_bottom = 228.0
+unique_name_in_owner = true
+theme_type_variation = &"CardName"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+
+[node name="CardText" type="Label" parent="."]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 236.0
+offset_right = 208.0
+offset_bottom = 316.0
+unique_name_in_owner = true
+theme_type_variation = &"CardText"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

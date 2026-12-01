@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AlbumEntry" format=3 uid="uid://ccnom0na0tria"]
+
+[ext_resource type="Script" uid="uid://s3xt2dbd146j" path="res://SCRIPTS/album_entry.gd" id="1_s"]
+[ext_resource type="Texture2D" uid="uid://dvbt2dqvgdfms" path="res://ENTITIES/PORTRAITS/AdversariosSheetCutout.png" id="2_t"]
+
+[sub_resource type="AtlasTexture" id="at"]
+atlas = ExtResource("2_t")
+region = Rect2(16, 39, 365, 269)
+
+[resource]
+script = ExtResource("1_s")
+display_name = "Formigas-de-estalo"
+description = "Seu nome vem do som de estalo produzido pelas mandíbulas!"
+portrait = SubResource("at")
+color = Color(1, 0.788, 0.2, 1)

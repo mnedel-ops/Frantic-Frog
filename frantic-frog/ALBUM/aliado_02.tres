@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AlbumEntry" format=3 uid="uid://ce0eh1ih1pl1p"]
+
+[ext_resource type="Script" uid="uid://s3xt2dbd146j" path="res://SCRIPTS/album_entry.gd" id="1_s"]
+[ext_resource type="Texture2D" uid="uid://b52y6giaa0vim" path="res://ENTITIES/PORTRAITS/AmigosSheetCutout.png" id="2_t"]
+
+[sub_resource type="AtlasTexture" id="at"]
+atlas = ExtResource("2_t")
+region = Rect2(392, 57, 367, 270)
+
+[resource]
+script = ExtResource("1_s")
+display_name = "Rinoceronte"
+description = "Forte e resistente, empurra obstáculos grandes."
+portrait = SubResource("at")
+color = Color(0.482, 0.827, 0.29, 1)

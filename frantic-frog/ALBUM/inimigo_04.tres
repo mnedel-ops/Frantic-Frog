@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AlbumEntry" format=3 uid="uid://dru44dyxteic7"]
+
+[ext_resource type="Script" uid="uid://s3xt2dbd146j" path="res://SCRIPTS/album_entry.gd" id="1_s"]
+[ext_resource type="Texture2D" uid="uid://dvbt2dqvgdfms" path="res://ENTITIES/PORTRAITS/AdversariosSheetCutout.png" id="2_t"]
+
+[sub_resource type="AtlasTexture" id="at"]
+atlas = ExtResource("2_t")
+region = Rect2(1153, 83, 368, 258)
+
+[resource]
+script = ExtResource("1_s")
+display_name = "Aranha-pescadora"
+description = "Conseguem detectar a aproximação de uma presa pelas ondulações produzidas na superfície da água."
+portrait = SubResource("at")
+color = Color(0.69, 0.38, 1, 1)

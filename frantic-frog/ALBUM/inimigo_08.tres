@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AlbumEntry" format=3 uid="uid://cvc50rv8241xy"]
+
+[ext_resource type="Script" uid="uid://s3xt2dbd146j" path="res://SCRIPTS/album_entry.gd" id="1_s"]
+[ext_resource type="Texture2D" uid="uid://dvbt2dqvgdfms" path="res://ENTITIES/PORTRAITS/AdversariosSheetCutout.png" id="2_t"]
+
+[sub_resource type="AtlasTexture" id="at"]
+atlas = ExtResource("2_t")
+region = Rect2(1215, 341, 255, 341)
+
+[resource]
+script = ExtResource("1_s")
+display_name = "Urutau"
+description = "Durante o dia, permanece imóvel sobre galhos, imitando a aparência de um pedaço de madeira."
+portrait = SubResource("at")
+color = Color(0.69, 0.38, 1, 1)

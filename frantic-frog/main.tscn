@@ -1,80 +1,58 @@
 [gd_scene format=3 uid="uid://dab5l058f5vp2"]
 
-[ext_resource type="Script" uid="uid://cklkyf6lk1jbf" path="res://main.gd" id="1_dg77c"]
-[ext_resource type="PackedScene" uid="uid://c70dohf4hafvu" path="res://start_loading.tscn" id="2_dg77c"]
-[ext_resource type="PackedScene" uid="uid://cicpaty7nn47p" path="res://ENTITIES/menu.tscn" id="3_dg77c"]
-[ext_resource type="PackedScene" uid="uid://bs8etxj0r6xv4" path="res://settings.tscn" id="4_dg77c"]
-[ext_resource type="PackedScene" uid="uid://d06v0405e5a0v" path="res://album_aliados.tscn" id="5_dg77c"]
-[ext_resource type="PackedScene" uid="uid://c3bx4nn58mi57" path="res://album_inimigos.tscn" id="6_ycdy4"]
-[ext_resource type="PackedScene" uid="uid://bvh3swmodlvon" path="res://save.tscn" id="7_w48qg"]
-[ext_resource type="PackedScene" uid="uid://weg1tsk67pr6" path="res://load.tscn" id="8_dg77c"]
-[ext_resource type="PackedScene" uid="uid://ct4eaoepbkfnj" path="res://hud.tscn" id="9_vivmo"]
-[ext_resource type="PackedScene" uid="uid://bg85lqjh03ysv" path="res://pause.tscn" id="10_2cqfq"]
-[ext_resource type="PackedScene" uid="uid://br0uwl6dy4mg7" path="res://vitoria.tscn" id="11_yaehf"]
-[ext_resource type="PackedScene" uid="uid://coh4esnqbv8ic" path="res://derrota.tscn" id="12_074og"]
+[ext_resource type="Theme" uid="uid://dylhf5y5fa4hi" path="res://ui_theme.tres" id="1_7629"]
+[ext_resource type="Script" uid="uid://cklkyf6lk1jbf" path="res://main.gd" id="2_6644"]
+[ext_resource type="PackedScene" uid="uid://c70dohf4hafvu" path="res://start_loading.tscn" id="3_4950"]
+[ext_resource type="PackedScene" uid="uid://cicpaty7nn47p" path="res://ENTITIES/menu.tscn" id="4_6393"]
+[ext_resource type="PackedScene" uid="uid://bs8etxj0r6xv4" path="res://settings.tscn" id="5_4421"]
+[ext_resource type="PackedScene" uid="uid://d06v0405e5a0v" path="res://album_aliados.tscn" id="6_3572"]
+[ext_resource type="PackedScene" uid="uid://c3bx4nn58mi57" path="res://album_inimigos.tscn" id="7_3079"]
+[ext_resource type="PackedScene" uid="uid://bvh3swmodlvon" path="res://save.tscn" id="8_7344"]
+[ext_resource type="PackedScene" uid="uid://weg1tsk67pr6" path="res://load.tscn" id="9_3672"]
+[ext_resource type="PackedScene" uid="uid://ct4eaoepbkfnj" path="res://hud.tscn" id="10_2253"]
+[ext_resource type="PackedScene" uid="uid://bg85lqjh03ysv" path="res://pause.tscn" id="11_2825"]
+[ext_resource type="PackedScene" uid="uid://br0uwl6dy4mg7" path="res://vitoria.tscn" id="12_8480"]
+[ext_resource type="PackedScene" uid="uid://coh4esnqbv8ic" path="res://derrota.tscn" id="13_7024"]
 
-[node name="main" type="Control" unique_id=504107590]
+[node name="main" type="Control" unique_id=1570708274]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_dg77c")
+theme = ExtResource("1_7629")
+script = ExtResource("2_6644")
 
-[node name="StartLoading" parent="." unique_id=1774307427 instance=ExtResource("2_dg77c")]
-visible = false
-layout_mode = 0
+[node name="StartLoading" parent="." unique_id=1793716613 instance=ExtResource("3_4950")]
+layout_mode = 1
 
-[node name="menu" parent="." unique_id=1137034954 instance=ExtResource("3_dg77c")]
-visible = false
-layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
+[node name="Menu" parent="." unique_id=1325505969 instance=ExtResource("4_6393")]
+layout_mode = 1
 
-[node name="settings" parent="." unique_id=1812758126 instance=ExtResource("4_dg77c")]
-visible = false
-layout_mode = 0
+[node name="Settings" parent="." unique_id=1667328974 instance=ExtResource("5_4421")]
+layout_mode = 1
 
-[node name="AlbumAliados" parent="." unique_id=51238159 instance=ExtResource("5_dg77c")]
-layout_mode = 0
+[node name="AlbumAliados" parent="." unique_id=476847434 instance=ExtResource("6_3572")]
+layout_mode = 1
 
-[node name="AlbumInimigos" parent="." unique_id=1069587998 instance=ExtResource("6_ycdy4")]
-layout_mode = 0
+[node name="AlbumInimigos" parent="." unique_id=246283350 instance=ExtResource("7_3079")]
+layout_mode = 1
 
-[node name="Save" parent="." unique_id=1782819045 instance=ExtResource("7_w48qg")]
-layout_mode = 0
+[node name="Save" parent="." unique_id=1943868409 instance=ExtResource("8_7344")]
+layout_mode = 1
 
-[node name="Load" parent="." unique_id=1299742758 instance=ExtResource("8_dg77c")]
-visible = false
-layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
+[node name="Load" parent="." unique_id=69492779 instance=ExtResource("9_3672")]
+layout_mode = 1
 
-[node name="HUD" parent="." unique_id=724534076 instance=ExtResource("9_vivmo")]
-layout_mode = 0
+[node name="HUD" parent="." unique_id=1555882572 instance=ExtResource("10_2253")]
+layout_mode = 1
 
-[node name="Pause" parent="." unique_id=199371152 instance=ExtResource("10_2cqfq")]
-layout_mode = 0
+[node name="Pause" parent="." unique_id=1839226262 instance=ExtResource("11_2825")]
+layout_mode = 1
 
-[node name="Vitoria" parent="." unique_id=989595103 instance=ExtResource("11_yaehf")]
-layout_mode = 0
+[node name="Vitoria" parent="." unique_id=351199342 instance=ExtResource("12_8480")]
+layout_mode = 1
 
-[node name="Derrota" parent="." unique_id=623114524 instance=ExtResource("12_074og")]
-layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
-
-[connection signal="_go_adversarios" from="menu" to="." method="_on_menu__go_adversarios"]
-[connection signal="_go_amigos" from="menu" to="." method="_on_menu__go_amigos"]
-[connection signal="_go_jogar" from="menu" to="." method="_on_menu__go_jogar"]
-[connection signal="_go_settings" from="menu" to="." method="_on_menu__go_settings"]
+[node name="Derrota" parent="." unique_id=908783852 instance=ExtResource("13_7024")]
+layout_mode = 1

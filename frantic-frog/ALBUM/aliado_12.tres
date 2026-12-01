@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AlbumEntry" format=3 uid="uid://dt2h4b61ncyi3"]
+
+[ext_resource type="Script" uid="uid://s3xt2dbd146j" path="res://SCRIPTS/album_entry.gd" id="1_s"]
+[ext_resource type="Texture2D" uid="uid://b52y6giaa0vim" path="res://ENTITIES/PORTRAITS/AmigosSheetCutout.png" id="2_t"]
+
+[sub_resource type="AtlasTexture" id="at"]
+atlas = ExtResource("2_t")
+region = Rect2(1152, 687, 352, 297)
+
+[resource]
+script = ExtResource("1_s")
+display_name = "Cobra"
+description = "Controla pragas e mantém o equilíbrio."
+portrait = SubResource("at")
+color = Color(0.69, 0.38, 1, 1)
