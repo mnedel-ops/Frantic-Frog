@@ -58,6 +58,7 @@ font_size = 18
 tint = Color(0.9967459, 0.2610339, 0.99999994, 1)
 action = 1
 target = 4
+metadata/_edit_use_anchors_ = true
 
 [node name="Ajustes" parent="." unique_id=908888365 instance=ExtResource("5_3969")]
 self_modulate = Color(0, 0.48235294, 1, 1)
@@ -72,6 +73,7 @@ font_size = 20
 tint = Color(0, 0.48235294, 1, 1)
 action = 1
 target = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="Jogar" parent="." unique_id=1967380626 instance=ExtResource("5_3969")]
 self_modulate = Color(0.36862746, 1, 0.3019608, 1)
@@ -86,3 +88,4 @@ font_size = 40
 tint = Color(0.36862746, 1, 0.3019608, 1)
 action = 1
 target = 5
+metadata/_edit_use_anchors_ = true

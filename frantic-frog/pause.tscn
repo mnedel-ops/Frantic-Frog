@@ -26,6 +26,7 @@ grow_vertical = 2
 theme = ExtResource("1_7629")
 script = ExtResource("2_6295")
 insect_icon = ExtResource("3_816")
+columns = 6
 cell = Vector2(42, 42)
 
 [node name="Background" type="TextureRect" parent="." unique_id=1300306612]
@@ -80,10 +81,10 @@ vertical_alignment = 1
 [node name="Grid" type="Control" parent="." unique_id=1701765924]
 unique_name_in_owner = true
 anchors_preset = 0
-offset_left = 470.0
-offset_top = 150.0
-offset_right = 680.0
-offset_bottom = 234.0
+offset_left = 472.0
+offset_top = 580.0
+offset_right = 659.0
+offset_bottom = 664.0
 mouse_filter = 2
 
 [node name="Boss" type="TextureRect" parent="." unique_id=353892905]
@@ -101,9 +102,9 @@ stretch_mode = 5
 [node name="Aliado" type="TextureRect" parent="." unique_id=832191573]
 layout_mode = 0
 offset_left = 496.0
-offset_top = 157.0
+offset_top = 189.0
 offset_right = 635.0
-offset_bottom = 345.0
+offset_bottom = 303.0
 mouse_filter = 2
 texture = SubResource("AtlasTexture_u063c")
 expand_mode = 1
