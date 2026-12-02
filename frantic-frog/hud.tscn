@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cp5r48qqgi4fc" path="res://ENTITIES/hudVida.png" id="4_61f8s"]
 [ext_resource type="Texture2D" uid="uid://cxvp5tybkrxjs" path="res://ENTITIES/ICON/Gear.png" id="5_3505"]
 [ext_resource type="Texture2D" uid="uid://8ix4ii5it17n" path="res://ENTITIES/MosquitoColetavel.png" id="5_g10ll"]
+[ext_resource type="Script" uid="uid://b30r38jo0mfyr" path="res://SCRIPTS/ui_button.gd" id="8_61f8s"]
 [ext_resource type="Texture2D" uid="uid://cxuyohf6bp6tm" path="res://ENTITIES/joystick.png" id="8_gpiub"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_amv7k"]
@@ -15,6 +16,17 @@ region = Rect2(60, 510, 370, 370)
 [sub_resource type="AtlasTexture" id="AtlasTexture_61f8s"]
 atlas = ExtResource("8_gpiub")
 region = Rect2(1200, 510, 460, 360)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gpiub"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g10ll"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_61f8s"]
+
+[sub_resource type="Theme" id="Theme_gpiub"]
+Button/styles/hover = SubResource("StyleBoxEmpty_gpiub")
+Button/styles/normal = SubResource("StyleBoxEmpty_g10ll")
+Button/styles/pressed = SubResource("StyleBoxEmpty_61f8s")
 
 [node name="HUD" type="Control" unique_id=365951406]
 layout_mode = 3
@@ -122,10 +134,43 @@ texture = SubResource("AtlasTexture_61f8s")
 expand_mode = 1
 flip_h = true
 
-[node name="TextureRect2" type="TextureRect" parent="." unique_id=2110978530]
+[node name="Button" type="Button" parent="." unique_id=838783330]
 layout_mode = 0
-offset_left = 907.0
-offset_right = 1020.0
-offset_bottom = 113.0
-texture = ExtResource("5_3505")
-expand_mode = 1
+offset_left = 353.0
+offset_top = 15.0
+offset_right = 494.0
+offset_bottom = 143.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 13
+text = "Debug
+Vitoria"
+script = ExtResource("8_61f8s")
+action = 1
+target = 9
+
+[node name="Button2" type="Button" parent="." unique_id=915127208]
+layout_mode = 0
+offset_left = 539.0
+offset_top = 15.0
+offset_right = 686.0
+offset_bottom = 143.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 13
+text = "Debug
+Derrota"
+script = ExtResource("8_61f8s")
+action = 1
+target = 10
+
+[node name="SettingsPause" type="Button" parent="." unique_id=1299954044]
+layout_mode = 0
+offset_left = 916.0
+offset_top = 1.0
+offset_right = 1019.0
+offset_bottom = 104.0
+theme = SubResource("Theme_gpiub")
+icon = ExtResource("5_3505")
+expand_icon = true
+script = ExtResource("8_61f8s")
+action = 1
+target = 8

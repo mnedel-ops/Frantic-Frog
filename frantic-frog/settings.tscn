@@ -90,12 +90,13 @@ tint = Color(1, 0.8235294, 0.61960787, 1)
 [node name="SfxSwitch" type="CheckButton" parent="SfxToggle" unique_id=1124882444]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 165.0
-offset_top = 16.0
-offset_right = 536.0
-offset_bottom = 334.0
+offset_left = -133.0
+offset_top = -71.0
+offset_right = 238.0
+offset_bottom = 247.0
 focus_mode = 0
 mouse_filter = 2
+theme = ExtResource("1_7629")
 
 [node name="TextureRect" type="TextureRect" parent="SfxToggle" unique_id=2086716885]
 layout_mode = 1
@@ -131,14 +132,16 @@ toggle_mode = true
 font_size = 24
 tint = Color(1, 0.8235294, 0.61960787, 1)
 
-[node name="SfxSwitch" type="CheckButton" parent="MusicToggle" unique_id=1582901786]
+[node name="MusicSwitch" type="CheckButton" parent="MusicToggle" unique_id=1582901786]
+unique_name_in_owner = true
 layout_mode = 0
-offset_left = 165.0
-offset_top = 16.0
-offset_right = 536.0
-offset_bottom = 334.0
+offset_left = -133.0
+offset_top = -71.0
+offset_right = 238.0
+offset_bottom = 247.0
 focus_mode = 0
 mouse_filter = 2
+theme = ExtResource("1_7629")
 
 [node name="TextureRect" type="TextureRect" parent="MusicToggle" unique_id=2049420849]
 layout_mode = 1
@@ -218,11 +221,3 @@ font_size = 24
 tint = Color(0.5021609, 0.74522215, 0.0019725908, 1)
 action = 3
 action_id = &"redes"
-
-[node name="CheckButton" type="CheckButton" parent="." unique_id=771962517]
-layout_mode = 0
-offset_left = -443.0
-offset_top = 162.0
-offset_right = -292.0
-offset_bottom = 280.0
-theme = ExtResource("1_7629")

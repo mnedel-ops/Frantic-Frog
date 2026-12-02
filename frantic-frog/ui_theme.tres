@@ -71,8 +71,17 @@ texture_margin_top = 24.0
 texture_margin_right = 24.0
 texture_margin_bottom = 24.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cn8e6"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cn8e6"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2v547"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j8y15"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wtrrt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yuc8m"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fdstn"]
 
 [sub_resource type="StyleBoxTexture" id="bar_bg"]
 texture = ExtResource("bar_bg_tex")
@@ -142,7 +151,12 @@ CheckButton/constants/outline_size = 0
 CheckButton/icons/checked = ExtResource("5_cn8e6")
 CheckButton/icons/checked_disabled = ExtResource("6_2v547")
 CheckButton/icons/unchecked = ExtResource("6_2v547")
-CheckButton/styles/normal = SubResource("StyleBoxFlat_cn8e6")
+CheckButton/styles/disabled = SubResource("StyleBoxEmpty_cn8e6")
+CheckButton/styles/focus = SubResource("StyleBoxEmpty_2v547")
+CheckButton/styles/hover = SubResource("StyleBoxEmpty_j8y15")
+CheckButton/styles/hover_pressed = SubResource("StyleBoxEmpty_wtrrt")
+CheckButton/styles/normal = SubResource("StyleBoxEmpty_yuc8m")
+CheckButton/styles/pressed = SubResource("StyleBoxEmpty_fdstn")
 Label/colors/font_color = Color(1, 1, 1, 1)
 Label/colors/font_outline_color = Color(0.18, 0.09, 0.02, 1)
 Label/constants/outline_size = 8
