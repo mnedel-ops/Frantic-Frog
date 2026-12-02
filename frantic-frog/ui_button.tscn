@@ -25,13 +25,13 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Text" type="Label" parent="." unique_id=910226463]
-visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 4.0
 offset_right = -14.0
+text = "among"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true

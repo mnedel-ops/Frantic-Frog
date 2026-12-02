@@ -1,5 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://dylhf5y5fa4hi"]
 
+[ext_resource type="Texture2D" uid="uid://yrmephnjnvwh" path="res://ENTITIES/toggleON.png" id="5_cn8e6"]
+[ext_resource type="Texture2D" uid="uid://6f16c7bodehe" path="res://ENTITIES/toggleOFF.png" id="6_2v547"]
 [ext_resource type="Texture2D" uid="uid://ccbn80cjgvct" path="res://ENTITIES/barraLoad.png" id="bar_bg_tex"]
 [ext_resource type="Texture2D" uid="uid://bbpyy7g8tk1qd" path="res://ENTITIES/BarraProgresso.png" id="bar_fill_tex"]
 [ext_resource type="Texture2D" uid="uid://dplp13w86gr5c" path="res://ENTITIES/botao.png" id="btn_tex"]
@@ -69,6 +71,9 @@ texture_margin_top = 24.0
 texture_margin_right = 24.0
 texture_margin_bottom = 24.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cn8e6"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
 [sub_resource type="StyleBoxTexture" id="bar_bg"]
 texture = ExtResource("bar_bg_tex")
 texture_margin_left = 10.0
@@ -133,6 +138,11 @@ CardText/base_type = &"Label"
 CardText/colors/font_color = Color(0.3, 0.17, 0.05, 1)
 CardText/constants/outline_size = 0
 CardText/font_sizes/font_size = 14
+CheckButton/constants/outline_size = 0
+CheckButton/icons/checked = ExtResource("5_cn8e6")
+CheckButton/icons/checked_disabled = ExtResource("6_2v547")
+CheckButton/icons/unchecked = ExtResource("6_2v547")
+CheckButton/styles/normal = SubResource("StyleBoxFlat_cn8e6")
 Label/colors/font_color = Color(1, 1, 1, 1)
 Label/colors/font_outline_color = Color(0.18, 0.09, 0.02, 1)
 Label/constants/outline_size = 8

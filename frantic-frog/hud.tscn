@@ -114,12 +114,13 @@ expand_mode = 1
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1483082437]
 layout_mode = 0
-offset_left = 793.0
+offset_left = 817.0
 offset_top = 362.0
-offset_right = 1000.7565
-offset_bottom = 512.0
+offset_right = 1004.8333
+offset_bottom = 509.0
 texture = SubResource("AtlasTexture_61f8s")
 expand_mode = 1
+flip_h = true
 
 [node name="TextureRect2" type="TextureRect" parent="." unique_id=2110978530]
 layout_mode = 0

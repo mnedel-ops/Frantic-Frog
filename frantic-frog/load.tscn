@@ -50,9 +50,10 @@ autowrap_mode = 3
 [node name="Hint" type="Label" parent="." unique_id=663526287]
 layout_mode = 0
 offset_left = 316.0
-offset_top = 446.0
+offset_top = 435.0
 offset_right = 704.0
-offset_bottom = 474.0
+offset_bottom = 465.0
+theme_override_font_sizes/font_size = 24
 text = "Carregando ..."
 horizontal_alignment = 1
 vertical_alignment = 1

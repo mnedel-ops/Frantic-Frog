@@ -4,8 +4,11 @@
 [ext_resource type="Script" uid="uid://biux6smti6qvv" path="res://SCRIPTS/screens/settings_screen.gd" id="2_4883"]
 [ext_resource type="Texture2D" uid="uid://codsc7vmipvl3" path="res://ENTITIES/background.png" id="3_71mqq"]
 [ext_resource type="Texture2D" uid="uid://d0tdmkkkehlfb" path="res://ENTITIES/ICON/Voltar.png" id="4_8805"]
-[ext_resource type="PackedScene" path="res://ui_button.tscn" id="5_3969"]
+[ext_resource type="PackedScene" uid="uid://d2lu3r2v8r2c4" path="res://ui_button.tscn" id="5_3969"]
 [ext_resource type="Texture2D" uid="uid://cl0vn8ope8d7o" path="res://ENTITIES/ICON/House.png" id="6_2802"]
+[ext_resource type="Texture2D" uid="uid://3agidkctw3ce" path="res://ENTITIES/b_Sound2.png" id="7_3lj6o"]
+[ext_resource type="Texture2D" uid="uid://cc47fj7cixmq0" path="res://ENTITIES/b_Music.png" id="8_6mhpt"]
+[ext_resource type="Texture2D" uid="uid://5o1205gg34gs" path="res://ENTITIES/controles2.png" id="9_6mhpt"]
 
 [node name="Settings" type="Control" unique_id=1399990686]
 layout_mode = 3
@@ -16,6 +19,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_7629")
 script = ExtResource("2_4883")
+metadata/_edit_horizontal_guides_ = [218.0, 281.0]
 
 [node name="Background" type="TextureRect" parent="." unique_id=600392199]
 layout_mode = 1
@@ -28,34 +32,44 @@ mouse_filter = 2
 texture = ExtResource("3_71mqq")
 expand_mode = 1
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2061056289]
+layout_mode = 0
+offset_left = 181.0
+offset_top = 26.0
+offset_right = 886.0
+offset_bottom = 109.0
+color = Color(0, 0, 0, 0.5568628)
+
 [node name="Voltar" parent="." unique_id=1626304278 instance=ExtResource("5_3969")]
+self_modulate = Color(0.3764706, 0.6509804, 1, 1)
 layout_mode = 0
 offset_left = 12.0
 offset_top = 14.0
 offset_right = 195.0
-offset_bottom = 102.0
 label_text = "Voltar"
 icon_texture = ExtResource("4_8805")
-font_size = 28
+font_size = 21
+tint = Color(0.3764706, 0.6509804, 1, 1)
 action = 2
 
 [node name="Menu" parent="." unique_id=411851264 instance=ExtResource("5_3969")]
+self_modulate = Color(0.99607843, 0.29803923, 1, 1)
 layout_mode = 0
 offset_left = 821.0
 offset_top = 14.0
 offset_right = 1009.0
-offset_bottom = 102.0
 label_text = "Menu"
 icon_texture = ExtResource("6_2802")
 font_size = 28
+tint = Color(0.99607843, 0.29803923, 1, 1)
 action = 1
 
 [node name="Title" type="Label" parent="." unique_id=410403330]
 layout_mode = 0
 offset_left = 240.0
-offset_top = 20.0
+offset_top = 33.0
 offset_right = 780.0
-offset_bottom = 100.0
+offset_bottom = 113.0
 theme_type_variation = &"LabelTitle"
 text = "Configurações"
 horizontal_alignment = 1
@@ -63,61 +77,108 @@ vertical_alignment = 1
 
 [node name="SfxToggle" parent="." unique_id=1986208656 instance=ExtResource("5_3969")]
 unique_name_in_owner = true
+self_modulate = Color(1, 0.8235294, 0.61960787, 1)
 layout_mode = 0
 offset_left = 24.0
 offset_top = 181.0
 offset_right = 355.0
 offset_bottom = 319.0
 toggle_mode = true
-label_text = "Efeitos de Áudio"
-icon_ratio = 0.0
 font_size = 24
+tint = Color(1, 0.8235294, 0.61960787, 1)
 
 [node name="SfxSwitch" type="CheckButton" parent="SfxToggle" unique_id=1124882444]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 120.0
-offset_top = 84.0
-offset_right = 230.0
-offset_bottom = 124.0
+offset_left = 165.0
+offset_top = 16.0
+offset_right = 536.0
+offset_bottom = 334.0
 focus_mode = 0
 mouse_filter = 2
 
-[node name="MusicToggle" parent="." unique_id=1036981451 instance=ExtResource("5_3969")]
-unique_name_in_owner = true
+[node name="TextureRect" type="TextureRect" parent="SfxToggle" unique_id=2086716885]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -100.0
+offset_right = 91.92933
+offset_bottom = -34.33847
+grow_vertical = 0
+texture = ExtResource("7_3lj6o")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="SfxToggle" unique_id=1313514161]
 layout_mode = 0
-offset_left = 378.0
+offset_left = 100.0
+offset_top = 39.0
+offset_right = 312.0
+offset_bottom = 69.0
+theme_override_font_sizes/font_size = 16
+text = "Efeitos de audio"
+
+[node name="MusicToggle" parent="." unique_id=1415433466 instance=ExtResource("5_3969")]
+unique_name_in_owner = true
+self_modulate = Color(1, 0.8235294, 0.61960787, 1)
+layout_mode = 0
+offset_left = 372.0
 offset_top = 181.0
-offset_right = 654.0
+offset_right = 703.0
 offset_bottom = 319.0
 toggle_mode = true
-label_text = "Música"
-icon_ratio = 0.0
 font_size = 24
+tint = Color(1, 0.8235294, 0.61960787, 1)
 
-[node name="MusicSwitch" type="CheckButton" parent="MusicToggle" unique_id=1374415262]
-unique_name_in_owner = true
+[node name="SfxSwitch" type="CheckButton" parent="MusicToggle" unique_id=1582901786]
 layout_mode = 0
-offset_left = 90.0
-offset_top = 84.0
-offset_right = 200.0
-offset_bottom = 124.0
+offset_left = 165.0
+offset_top = 16.0
+offset_right = 536.0
+offset_bottom = 334.0
 focus_mode = 0
 mouse_filter = 2
 
-[node name="Controles" parent="." unique_id=7848936 instance=ExtResource("5_3969")]
+[node name="TextureRect" type="TextureRect" parent="MusicToggle" unique_id=2049420849]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -100.0
+offset_right = 91.92933
+offset_bottom = -34.33847
+grow_vertical = 0
+texture = ExtResource("8_6mhpt")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="MusicToggle" unique_id=1094912987]
 layout_mode = 0
-offset_left = 683.0
+offset_left = 156.0
+offset_top = 39.0
+offset_right = 244.0
+offset_bottom = 69.0
+theme_override_font_sizes/font_size = 16
+text = "Musica"
+
+[node name="Controles" parent="." unique_id=7848936 instance=ExtResource("5_3969")]
+self_modulate = Color(1, 0.53333336, 0, 1)
+layout_mode = 0
+offset_left = 715.0
 offset_top = 181.0
 offset_right = 999.0
 offset_bottom = 319.0
 label_text = "Controles"
-icon_ratio = 0.0
-font_size = 28
+icon_texture = ExtResource("9_6mhpt")
+icon_ratio = 0.47
+font_size = 16
+tint = Color(1, 0.53333336, 0, 1)
 action = 3
 action_id = &"controles"
 
 [node name="Documentos" parent="." unique_id=2090353737 instance=ExtResource("5_3969")]
+self_modulate = Color(0.24000001, 0.5693334, 1, 1)
 layout_mode = 0
 offset_left = 24.0
 offset_top = 372.0
@@ -126,10 +187,12 @@ offset_bottom = 481.0
 label_text = "Documentos"
 icon_ratio = 0.0
 font_size = 24
+tint = Color(0.24000001, 0.5693334, 1, 1)
 action = 3
 action_id = &"documentos"
 
 [node name="Termos" parent="." unique_id=1216322677 instance=ExtResource("5_3969")]
+self_modulate = Color(1, 0.20999998, 1, 1)
 layout_mode = 0
 offset_left = 362.0
 offset_top = 372.0
@@ -138,10 +201,12 @@ offset_bottom = 481.0
 label_text = "Termos de Uso"
 icon_ratio = 0.0
 font_size = 22
+tint = Color(1, 0.20999998, 1, 1)
 action = 3
 action_id = &"termos"
 
 [node name="Redes" parent="." unique_id=640797777 instance=ExtResource("5_3969")]
+self_modulate = Color(0.5021609, 0.74522215, 0.0019725908, 1)
 layout_mode = 0
 offset_left = 685.0
 offset_top = 372.0
@@ -150,5 +215,14 @@ offset_bottom = 481.0
 label_text = "Redes Sociais"
 icon_ratio = 0.0
 font_size = 24
+tint = Color(0.5021609, 0.74522215, 0.0019725908, 1)
 action = 3
 action_id = &"redes"
+
+[node name="CheckButton" type="CheckButton" parent="." unique_id=771962517]
+layout_mode = 0
+offset_left = -443.0
+offset_top = 162.0
+offset_right = -292.0
+offset_bottom = 280.0
+theme = ExtResource("1_7629")

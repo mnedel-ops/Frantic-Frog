@@ -5,6 +5,17 @@
 [ext_resource type="PackedScene" uid="uid://d2lu3r2v8r2c4" path="res://ui_button.tscn" id="3_3969"]
 [ext_resource type="Texture2D" uid="uid://cl0vn8ope8d7o" path="res://ENTITIES/ICON/House.png" id="4_2802"]
 [ext_resource type="Texture2D" uid="uid://cxia0yj2sbguy" path="res://ENTITIES/PoseDerrota.png" id="5_ipg1a"]
+[ext_resource type="Texture2D" uid="uid://8ix4ii5it17n" path="res://ENTITIES/MosquitoColetavel.png" id="6_fyala"]
+[ext_resource type="Texture2D" uid="uid://b52y6giaa0vim" path="res://ENTITIES/PORTRAITS/AmigosSheetCutout.png" id="7_mbl8f"]
+[ext_resource type="Texture2D" uid="uid://dvbt2dqvgdfms" path="res://ENTITIES/PORTRAITS/AdversariosSheetCutout.png" id="8_08uum"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c6nje"]
+atlas = ExtResource("7_mbl8f")
+region = Rect2(40, 40, 330, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kfm5l"]
+atlas = ExtResource("8_08uum")
+region = Rect2(400, 410, 360, 220)
 
 [node name="Derrota" type="Control" unique_id=633861070]
 layout_mode = 3
@@ -15,6 +26,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_7629")
 script = ExtResource("2_8601")
+metadata/_edit_vertical_guides_ = [289.0]
 
 [node name="Dim" type="ColorRect" parent="." unique_id=1649783196]
 layout_mode = 1
@@ -45,6 +57,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Again" parent="." unique_id=1858016701 instance=ExtResource("3_3969")]
+self_modulate = Color(0.3764706, 0.6509804, 1, 1)
 layout_mode = 0
 offset_left = 9.0
 offset_top = 5.0
@@ -52,11 +65,13 @@ offset_right = 239.0
 offset_bottom = 107.0
 label_text = "Tentar de novo"
 icon_ratio = 0.0
-font_size = 26
+font_size = 16
+tint = Color(0.3764706, 0.6509804, 1, 1)
 action = 1
 target = 6
 
 [node name="Menu" parent="." unique_id=1467024057 instance=ExtResource("3_3969")]
+self_modulate = Color(0.99607843, 0.29803923, 1, 1)
 layout_mode = 0
 offset_left = 782.0
 offset_top = 5.0
@@ -65,6 +80,7 @@ offset_bottom = 107.0
 label_text = "Menu"
 icon_texture = ExtResource("4_2802")
 font_size = 26
+tint = Color(0.99607843, 0.29803923, 1, 1)
 action = 1
 
 [node name="SApo" type="TextureRect" parent="." unique_id=418384996]
@@ -75,3 +91,71 @@ offset_right = 1212.6232
 offset_bottom = 651.08124
 scale = Vector2(0.675336, 0.68)
 texture = ExtResource("5_ipg1a")
+
+[node name="Title2" type="Label" parent="." unique_id=1010083416]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 185.00002
+offset_right = 418.0
+offset_bottom = 206.00002
+theme_type_variation = &"LabelTitle"
+theme_override_font_sizes/font_size = 23
+text = "Chefe..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title3" type="Label" parent="." unique_id=1875476757]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 327.0
+offset_right = 443.0
+offset_bottom = 348.0
+theme_type_variation = &"LabelTitle"
+theme_override_font_sizes/font_size = 23
+text = "Aliado..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InsectIcon" type="TextureRect" parent="." unique_id=32603479]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 388.0
+offset_right = 234.0
+offset_bottom = 520.0
+mouse_filter = 2
+texture = ExtResource("6_fyala")
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
+
+[node name="Counter" type="Label" parent="." unique_id=1482798791]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 290.0
+offset_top = 454.0
+offset_right = 415.0
+offset_bottom = 494.0
+text = "3/10"
+vertical_alignment = 1
+
+[node name="aliado" type="TextureRect" parent="." unique_id=743925901]
+modulate = Color(0.06469653, 0.06469653, 0.06469653, 1)
+layout_mode = 0
+offset_left = 99.99999
+offset_top = 272.0
+offset_right = 311.4444
+offset_bottom = 445.0
+scale = Vector2(0.67533606, 0.68)
+texture = SubResource("AtlasTexture_c6nje")
+expand_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1085462053]
+modulate = Color(0.10747976, 0.10747973, 0.10747973, 1)
+layout_mode = 0
+offset_left = 80.999985
+offset_top = 129.0
+offset_right = 384.0
+offset_bottom = 309.0
+scale = Vector2(0.675336, 0.68)
+texture = SubResource("AtlasTexture_kfm5l")
+expand_mode = 1
